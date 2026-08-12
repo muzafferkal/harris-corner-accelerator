@@ -1,0 +1,209 @@
+{
+  "schema": "scheduled-accelerator-ir/1",
+  "name": "harris_vga_scan_actor",
+  "artifact_kind": "executable_schedule_contract",
+  "clock_period_ps": 1000,
+  "initiation_interval": 1,
+  "no_stall_latency_cycles": 20,
+  "types": {
+    "pixel": {"kind": "uint", "width": 8},
+    "gradient": {"kind": "sint", "width": 11},
+    "tensor_product_pack": {"kind": "bits", "width": 64},
+    "response": {"kind": "sint", "width": 52},
+    "candidate": {
+      "kind": "bits",
+      "width": 253,
+      "storage_width": 256,
+      "reserved_zero_range": {"lsb": 253, "msb": 255},
+      "fields": [
+        {"name": "x", "width": 10},
+        {"name": "y", "width": 9},
+        {"name": "x_numerator", "width": 54},
+        {"name": "x_denominator", "width": 54},
+        {"name": "x_negative", "width": 1},
+        {"name": "y_numerator", "width": 54},
+        {"name": "y_denominator", "width": 54},
+        {"name": "y_negative", "width": 1},
+        {"name": "command_id", "width": 16}
+      ]
+    },
+    "command_id": {"kind": "uint", "width": 16}
+  },
+  "interfaces": {
+    "input_pixels": {
+      "kind": "ready_valid_stream",
+      "payload_type": "pixel",
+      "backpressure": true,
+      "shape": [480, 640]
+    },
+    "candidate_out": {
+      "kind": "ready_valid_stream",
+      "payload_type": "candidate",
+      "backpressure": true,
+      "ordering": "raster"
+    },
+    "scan_completion": {
+      "kind": "sticky_completion_event",
+      "carries": ["command_id"]
+    },
+    "configuration": {
+      "kind": "latched_command_context",
+      "carries": ["threshold", "command_id"],
+      "command_id_valid_range": [0, 65535],
+      "reject_nonzero_mmio_upper_bits": true
+    }
+  },
+  "external_values": [
+    "input_pixel",
+    "input_coordinate",
+    "command_id",
+    "threshold"
+  ],
+  "resources": {
+    "pixel_rows": {"kind": "sram", "banks": 3, "ports_per_bank": 1, "read_latency_cycles": 1, "write_latency_cycles": 1},
+    "pixel_window_unit": {"kind": "operator", "instances": 1, "latency_cycles": 1, "initiation_interval_cycles": 1},
+    "sobel_difference_unit": {"kind": "operator", "instances": 1, "latency_cycles": 1, "initiation_interval_cycles": 1},
+    "sobel_sum_unit": {"kind": "operator", "instances": 1, "latency_cycles": 1, "initiation_interval_cycles": 1},
+    "gradient_product_unit": {"kind": "operator", "instances": 1, "latency_cycles": 1, "initiation_interval_cycles": 1},
+    "tensor_rows": {"kind": "sram", "banks": 3, "ports_per_bank": 1, "read_latency_cycles": 1, "write_latency_cycles": 1},
+    "tensor_row_sum_unit": {"kind": "operator", "instances": 1, "latency_cycles": 1, "initiation_interval_cycles": 1},
+    "tensor_final_sum_unit": {"kind": "operator", "instances": 1, "latency_cycles": 1, "initiation_interval_cycles": 1},
+    "response_prep_unit": {"kind": "operator", "instances": 1, "latency_cycles": 1, "initiation_interval_cycles": 1},
+    "mul25_partial_unit": {"kind": "operator", "instances": 1, "latency_cycles": 1, "initiation_interval_cycles": 1},
+    "mul25_reduce0_unit": {"kind": "operator", "instances": 1, "latency_cycles": 1, "initiation_interval_cycles": 1},
+    "mul25_reduce1_unit": {"kind": "operator", "instances": 1, "latency_cycles": 1, "initiation_interval_cycles": 1},
+    "det_k1_unit": {"kind": "operator", "instances": 1, "latency_cycles": 1, "initiation_interval_cycles": 1},
+    "k2_unit": {"kind": "operator", "instances": 1, "latency_cycles": 1, "initiation_interval_cycles": 1},
+    "response_unit": {"kind": "operator", "instances": 1, "latency_cycles": 1, "initiation_interval_cycles": 1},
+    "response_rows": {"kind": "sram", "banks": 5, "ports_per_bank": 1, "read_latency_cycles": 1, "write_latency_cycles": 1},
+    "nms_window_unit": {"kind": "operator", "instances": 1, "latency_cycles": 1, "initiation_interval_cycles": 1},
+    "nms_compare_unit": {"kind": "operator", "instances": 1, "latency_cycles": 1, "initiation_interval_cycles": 1},
+    "nms_reduce_unit": {"kind": "operator", "instances": 1, "latency_cycles": 1, "initiation_interval_cycles": 1},
+    "candidate_port": {"kind": "control", "instances": 1, "latency_cycles": 1, "initiation_interval_cycles": 1}
+  },
+  "memories": [
+    {
+      "id": "pixel_rows",
+      "depth": 640,
+      "width_bits": 16,
+      "banks": 3,
+      "ports_per_bank": 1,
+      "read_latency_cycles": 1,
+      "write_latency_cycles": 1,
+      "arbitration": "one_current_row_write_plus_two_prior_row_reads"
+    },
+    {
+      "id": "tensor_rows",
+      "depth": 638,
+      "width_bits": 64,
+      "banks": 3,
+      "ports_per_bank": 1,
+      "read_latency_cycles": 1,
+      "write_latency_cycles": 1,
+      "arbitration": "one_current_row_write_plus_two_prior_row_reads"
+    },
+    {
+      "id": "response_rows",
+      "depth": 636,
+      "width_bits": 64,
+      "banks": 5,
+      "ports_per_bank": 1,
+      "read_latency_cycles": 1,
+      "write_latency_cycles": 1,
+      "arbitration": "one_current_row_write_plus_four_prior_row_reads"
+    }
+  ],
+  "operations": [
+    {"id": "pixel_rows.read", "op": "read_two_prior_pixel_rows", "resource": "pixel_rows", "resource_access": "read", "ports_used": 2, "stage": 0, "latency": 1, "inputs": ["input_pixel", "input_coordinate", "command_id"], "outputs": ["pixel_prior_rows", "pixel_token_0"]},
+    {"id": "pixel_rows.write", "op": "write_current_pixel_row", "resource": "pixel_rows", "resource_access": "write", "ports_used": 1, "stage": 0, "latency": 1, "inputs": ["input_pixel", "input_coordinate"], "outputs": ["pixel_store_commit"]},
+    {"id": "pixel.window", "op": "reorder_rows_and_shift_taps", "resource": "pixel_window_unit", "stage": 1, "latency": 1, "inputs": ["pixel_prior_rows", "pixel_token_0", "pixel_tap_state"], "outputs": ["pixel_window", "pixel_tap_state", "pixel_token_1"]},
+    {"id": "sobel.diff", "op": "six_signed_pixel_differences", "resource": "sobel_difference_unit", "stage": 2, "latency": 1, "inputs": ["pixel_window", "pixel_token_1"], "outputs": ["sobel_differences", "pixel_token_2"]},
+    {"id": "sobel.sum", "op": "weighted_sobel_additions", "resource": "sobel_sum_unit", "stage": 3, "latency": 1, "inputs": ["sobel_differences", "pixel_token_2"], "outputs": ["gradients", "gradient_token"]},
+    {"id": "gradient.products", "op": "gx2_gy2_gxgy", "resource": "gradient_product_unit", "stage": 4, "latency": 1, "inputs": ["gradients", "gradient_token"], "outputs": ["tensor_products", "product_token"]},
+    {"id": "tensor_rows.read", "op": "read_two_prior_product_rows", "resource": "tensor_rows", "resource_access": "read", "ports_used": 2, "stage": 5, "latency": 1, "inputs": ["tensor_products", "product_token"], "outputs": ["tensor_prior_rows", "tensor_token_5"]},
+    {"id": "tensor_rows.write", "op": "write_current_product_row", "resource": "tensor_rows", "resource_access": "write", "ports_used": 1, "stage": 5, "latency": 1, "inputs": ["tensor_products", "product_token"], "outputs": ["tensor_store_commit"]},
+    {"id": "tensor.row_sums", "op": "reorder_shift_and_sum_three_columns", "resource": "tensor_row_sum_unit", "stage": 6, "latency": 1, "inputs": ["tensor_prior_rows", "tensor_token_5", "tensor_tap_state"], "outputs": ["tensor_row_sums", "tensor_tap_state", "tensor_token_6"]},
+    {"id": "tensor.final_sums", "op": "sum_three_rows", "resource": "tensor_final_sum_unit", "stage": 7, "latency": 1, "inputs": ["tensor_row_sums", "tensor_token_6"], "outputs": ["structure_tensor", "response_token_7"]},
+    {"id": "response.prep", "op": "trace_abs_sxy_and_extend", "resource": "response_prep_unit", "stage": 8, "latency": 1, "inputs": ["structure_tensor", "response_token_7"], "outputs": ["response_operands", "response_token_8"]},
+    {"id": "response.mul_partial", "op": "twelve_13x13_or_smaller_partial_products", "resource": "mul25_partial_unit", "stage": 9, "latency": 1, "inputs": ["response_operands", "response_token_8"], "outputs": ["partial_products", "response_token_9"]},
+    {"id": "response.mul_reduce0", "op": "aligned_partial_product_pair_sums", "resource": "mul25_reduce0_unit", "stage": 10, "latency": 1, "inputs": ["partial_products", "response_token_9"], "outputs": ["product_pair_sums", "response_token_10"]},
+    {"id": "response.mul_reduce1", "op": "final_25x25_product_sums", "resource": "mul25_reduce1_unit", "stage": 11, "latency": 1, "inputs": ["product_pair_sums", "response_token_10"], "outputs": ["response_products", "response_token_11"]},
+    {"id": "response.det_k1", "op": "det_and_trace_times_nine", "resource": "det_k1_unit", "stage": 12, "latency": 1, "inputs": ["response_products", "response_token_11"], "outputs": ["det_and_k1", "response_token_12"]},
+    {"id": "response.k2", "op": "trace_square_times_41", "resource": "k2_unit", "stage": 13, "latency": 1, "inputs": ["det_and_k1", "response_token_12"], "outputs": ["det_and_kproduct", "response_token_13"]},
+    {"id": "response.finish", "op": "round_k_and_subtract", "resource": "response_unit", "stage": 14, "latency": 1, "inputs": ["det_and_kproduct", "response_token_13"], "outputs": ["harris_response", "nms_token_14"]},
+    {"id": "response_rows.read", "op": "read_four_prior_response_rows", "resource": "response_rows", "resource_access": "read", "ports_used": 4, "stage": 15, "latency": 1, "inputs": ["harris_response", "nms_token_14"], "outputs": ["response_prior_rows", "nms_token_15"]},
+    {"id": "response_rows.write", "op": "write_current_response_row", "resource": "response_rows", "resource_access": "write", "ports_used": 1, "stage": 15, "latency": 1, "inputs": ["harris_response", "nms_token_14"], "outputs": ["response_store_commit"]},
+    {"id": "nms.window", "op": "reorder_rows_and_shift_five_taps", "resource": "nms_window_unit", "stage": 16, "latency": 1, "inputs": ["response_prior_rows", "nms_token_15", "response_tap_state"], "outputs": ["response_window", "response_tap_state", "nms_token_16"]},
+    {"id": "nms.compare", "op": "twenty_four_signed_tie_aware_comparisons", "resource": "nms_compare_unit", "stage": 17, "latency": 1, "inputs": ["response_window", "nms_token_16"], "outputs": ["nms_comparisons", "interpolation_neighbors", "nms_token_17"]},
+    {"id": "nms.reduce", "op": "threshold_reduce_and_interpolation_terms", "resource": "nms_reduce_unit", "stage": 18, "latency": 1, "inputs": ["nms_comparisons", "interpolation_neighbors", "nms_token_17", "threshold"], "outputs": ["candidate", "candidate_predicate", "nms_token_18"]},
+    {"id": "candidate.publish", "op": "ready_valid_candidate_publish_and_scan_eof", "resource": "candidate_port", "stage": 19, "latency": 1, "inputs": ["candidate", "candidate_predicate", "nms_token_18"], "outputs": ["candidate_transfer", "scan_complete_event"]}
+  ],
+  "dependencies": [
+    {"from": "pixel_rows.read", "to": "pixel.window", "kind": "data", "value": "pixel_prior_rows", "distance": 0},
+    {"from": "pixel_rows.read", "to": "pixel.window", "kind": "token", "value": "pixel_token_0", "distance": 0},
+    {"from": "pixel.window", "to": "sobel.diff", "kind": "data", "value": "pixel_window", "distance": 0},
+    {"from": "pixel.window", "to": "sobel.diff", "kind": "token", "value": "pixel_token_1", "distance": 0},
+    {"from": "sobel.diff", "to": "sobel.sum", "kind": "data", "value": "sobel_differences", "distance": 0},
+    {"from": "sobel.diff", "to": "sobel.sum", "kind": "token", "value": "pixel_token_2", "distance": 0},
+    {"from": "sobel.sum", "to": "gradient.products", "kind": "data", "value": "gradients", "distance": 0},
+    {"from": "sobel.sum", "to": "gradient.products", "kind": "token", "value": "gradient_token", "distance": 0},
+    {"from": "gradient.products", "to": "tensor_rows.read", "kind": "data", "value": "tensor_products", "distance": 0},
+    {"from": "gradient.products", "to": "tensor_rows.read", "kind": "token", "value": "product_token", "distance": 0},
+    {"from": "gradient.products", "to": "tensor_rows.write", "kind": "data", "value": "tensor_products", "distance": 0},
+    {"from": "gradient.products", "to": "tensor_rows.write", "kind": "token", "value": "product_token", "distance": 0},
+    {"from": "tensor_rows.read", "to": "tensor.row_sums", "kind": "data", "value": "tensor_prior_rows", "distance": 0},
+    {"from": "tensor_rows.read", "to": "tensor.row_sums", "kind": "token", "value": "tensor_token_5", "distance": 0},
+    {"from": "tensor.row_sums", "to": "tensor.final_sums", "kind": "data", "value": "tensor_row_sums", "distance": 0},
+    {"from": "tensor.row_sums", "to": "tensor.final_sums", "kind": "token", "value": "tensor_token_6", "distance": 0},
+    {"from": "tensor.final_sums", "to": "response.prep", "kind": "data", "value": "structure_tensor", "distance": 0},
+    {"from": "tensor.final_sums", "to": "response.prep", "kind": "token", "value": "response_token_7", "distance": 0},
+    {"from": "response.prep", "to": "response.mul_partial", "kind": "data", "value": "response_operands", "distance": 0},
+    {"from": "response.prep", "to": "response.mul_partial", "kind": "token", "value": "response_token_8", "distance": 0},
+    {"from": "response.mul_partial", "to": "response.mul_reduce0", "kind": "data", "value": "partial_products", "distance": 0},
+    {"from": "response.mul_partial", "to": "response.mul_reduce0", "kind": "token", "value": "response_token_9", "distance": 0},
+    {"from": "response.mul_reduce0", "to": "response.mul_reduce1", "kind": "data", "value": "product_pair_sums", "distance": 0},
+    {"from": "response.mul_reduce0", "to": "response.mul_reduce1", "kind": "token", "value": "response_token_10", "distance": 0},
+    {"from": "response.mul_reduce1", "to": "response.det_k1", "kind": "data", "value": "response_products", "distance": 0},
+    {"from": "response.mul_reduce1", "to": "response.det_k1", "kind": "token", "value": "response_token_11", "distance": 0},
+    {"from": "response.det_k1", "to": "response.k2", "kind": "data", "value": "det_and_k1", "distance": 0},
+    {"from": "response.det_k1", "to": "response.k2", "kind": "token", "value": "response_token_12", "distance": 0},
+    {"from": "response.k2", "to": "response.finish", "kind": "data", "value": "det_and_kproduct", "distance": 0},
+    {"from": "response.k2", "to": "response.finish", "kind": "token", "value": "response_token_13", "distance": 0},
+    {"from": "response.finish", "to": "response_rows.read", "kind": "data", "value": "harris_response", "distance": 0},
+    {"from": "response.finish", "to": "response_rows.read", "kind": "token", "value": "nms_token_14", "distance": 0},
+    {"from": "response.finish", "to": "response_rows.write", "kind": "data", "value": "harris_response", "distance": 0},
+    {"from": "response.finish", "to": "response_rows.write", "kind": "token", "value": "nms_token_14", "distance": 0},
+    {"from": "response_rows.read", "to": "nms.window", "kind": "data", "value": "response_prior_rows", "distance": 0},
+    {"from": "response_rows.read", "to": "nms.window", "kind": "token", "value": "nms_token_15", "distance": 0},
+    {"from": "nms.window", "to": "nms.compare", "kind": "data", "value": "response_window", "distance": 0},
+    {"from": "nms.window", "to": "nms.compare", "kind": "token", "value": "nms_token_16", "distance": 0},
+    {"from": "nms.compare", "to": "nms.reduce", "kind": "data", "value": "nms_comparisons", "distance": 0},
+    {"from": "nms.compare", "to": "nms.reduce", "kind": "data", "value": "interpolation_neighbors", "distance": 0},
+    {"from": "nms.compare", "to": "nms.reduce", "kind": "token", "value": "nms_token_17", "distance": 0},
+    {"from": "nms.reduce", "to": "candidate.publish", "kind": "data", "value": "candidate", "distance": 0},
+    {"from": "nms.reduce", "to": "candidate.publish", "kind": "predicate", "value": "candidate_predicate", "distance": 0},
+    {"from": "nms.reduce", "to": "candidate.publish", "kind": "token", "value": "nms_token_18", "distance": 0}
+  ],
+  "recurrences": [
+    {"from": "pixel.window", "to": "pixel.window", "kind": "state", "value": "pixel_tap_state", "distance": 1},
+    {"from": "tensor.row_sums", "to": "tensor.row_sums", "kind": "state", "value": "tensor_tap_state", "distance": 1},
+    {"from": "nms.window", "to": "nms.window", "kind": "state", "value": "response_tap_state", "distance": 1}
+  ],
+  "external_transactions": [],
+  "control": {
+    "elastic": true,
+    "valid_pipeline_stages": 20,
+    "global_stall": true,
+    "flush_on_reset": true,
+    "transaction_id_carried": true,
+    "state_advances_only_on_actor_transfer": true,
+    "spatial_lookahead_rows": 4,
+    "spatial_lookahead_columns": 4
+  },
+  "codegen": {
+    "generator": "tools/generate.py exact-snapshot backend",
+    "systemc": "generated/model/harris_systemc.cpp",
+    "systemverilog": "generated/rtl/harris_scan_core.sv",
+    "required_embedded_metadata": ["schedule_sha256", "generator_version"]
+  }
+}

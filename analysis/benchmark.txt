@@ -1,0 +1,11 @@
+Toolchain: GCC 13.3.0, Release (-O3 through CMake), accelerator EDA container
+Input: deterministic 640x480 8-bit pseudorandom image, seed 0x42454e43
+Warm-up frames: 2
+Measured frames: 10
+Median: 3345.59 us/frame
+Minimum: 3329.24 us/frame
+Maximum: 3360.62 us/frame
+
+The benchmark is a workload anchor, not a cross-platform promise. Candidate
+ranking converts the median to 6,691,180 cycles at the assumed 2 GHz RISC-V
+host. Actual target CPU profiling must replace this estimate before tapeout.

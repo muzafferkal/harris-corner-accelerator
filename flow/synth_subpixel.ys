@@ -1,0 +1,25 @@
+read_slang --top harris_subpixel_core -DSYNTHESIS \
+  generated/rtl/harris_candidate_pkg.sv \
+  generated/rtl/harris_subpixel_core.sv
+hierarchy -check -top harris_subpixel_core
+proc
+opt
+synth -top harris_subpixel_core -noabc
+dfflibmap -liberty /asap7/lib/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib
+abc -fast -liberty /asap7/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib
+setundef -zero
+opt_clean -purge
+read_liberty -lib /asap7/lib/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib
+read_liberty -lib /asap7/lib/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib
+read_liberty -lib /asap7/lib/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib
+read_liberty -lib /asap7/lib/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib
+read_liberty -lib /asap7/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib
+check
+write_verilog -noattr reports/synth/harris_subpixel_mapped.v
+write_json reports/synth/harris_subpixel_mapped.json
+tee -q -o reports/synth/harris_subpixel_stat.json stat -json \
+  -liberty /asap7/lib/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib \
+  -liberty /asap7/lib/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib \
+  -liberty /asap7/lib/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib \
+  -liberty /asap7/lib/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib \
+  -liberty /asap7/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib

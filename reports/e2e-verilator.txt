@@ -1,0 +1,23 @@
+End-to-end Verilator integration report
+Date: 2026-08-12
+Container: build-custom-accelerators-eda:2026.08
+Container image ID: sha256:d28c946f6594096e285990b760cf4bdf455e36ffdb74fafe566f529553fb4dd8
+Verilator: 5.050 (2026-07-01)
+Command: make -C verify/e2e test
+
+Lint: PASS (no emitted warnings with the project warning policy)
+Directed 640x480 differential test: PASS
+  Exact C++ golden comparison: 8/8 UQ10.6 points
+  Cycles: 462953
+  64-bit DMA reads: 38400
+  DMA writes: 13 (12 payload beats, one final count commit)
+  Count request cycle: 462942
+  Count response cycle: 462945
+  Bytes read: 307200
+  Count-last, quiescence, completion IRQ: PASS
+
+Abort with DMA response in flight: PASS
+  Retirement cycle: 230 (including reset/configuration/poll cycles)
+  DMA reads accepted before abort: 17
+  No count transaction issued
+  DMA/core quiescent before ABORTED became software-visible

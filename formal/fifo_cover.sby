@@ -1,0 +1,15 @@
+[options]
+mode cover
+depth 16
+multiclock off
+
+[engines]
+smtbmc boolector
+
+[script]
+read -formal -sv harris_candidate_fifo.sv harris_candidate_fifo_formal.sv
+prep -top harris_candidate_fifo_formal
+
+[files]
+formal/harris_candidate_fifo.sv
+formal/harris_candidate_fifo_formal.sv

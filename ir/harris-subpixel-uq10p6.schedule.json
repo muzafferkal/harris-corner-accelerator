@@ -1,0 +1,91 @@
+{
+  "schema": "scheduled-accelerator-ir/1",
+  "name": "harris_subpixel_uq10p6_actor",
+  "artifact_kind": "executable_schedule_contract",
+  "clock_period_ps": 1000,
+  "initiation_interval": 7,
+  "no_stall_latency_cycles": 7,
+  "types": {
+    "candidate": {
+      "kind": "bits",
+      "width": 253,
+      "storage_width": 256,
+      "reserved_zero_range": {"lsb": 253, "msb": 255},
+      "fields": [
+        {"name": "x", "width": 10},
+        {"name": "y", "width": 9},
+        {"name": "x_numerator", "width": 54},
+        {"name": "x_denominator", "width": 54},
+        {"name": "x_negative", "width": 1},
+        {"name": "y_numerator", "width": 54},
+        {"name": "y_denominator", "width": 54},
+        {"name": "y_negative", "width": 1},
+        {"name": "command_id", "width": 16}
+      ]
+    },
+    "coordinate": {"kind": "ufixed", "width": 16, "fraction_bits": 6},
+    "command_id": {"kind": "uint", "width": 16},
+    "point": {
+      "kind": "bits",
+      "width": 48,
+      "fields": [
+        {"name": "x_uq10p6", "width": 16},
+        {"name": "y_uq10p6", "width": 16},
+        {"name": "command_id", "width": 16}
+      ]
+    }
+  },
+  "interfaces": {
+    "candidate_in": {
+      "kind": "ready_valid_stream",
+      "payload_type": "candidate",
+      "backpressure": true,
+      "ordering": "raster"
+    },
+    "point_out": {
+      "kind": "ready_valid_stream",
+      "payload_type": "point",
+      "backpressure": true,
+      "ordering": "raster"
+    }
+  },
+  "external_values": ["candidate"],
+  "resources": {
+    "parallel_axis_fractional_dividers": {
+      "kind": "operator",
+      "instances": 1,
+      "latency_cycles": 7,
+      "initiation_interval_cycles": 7
+    }
+  },
+  "memories": [],
+  "operations": [
+    {
+      "id": "subpixel.divide_pack",
+      "op": "two_parallel_radix2_fractional_dividers_round_and_coordinate_pack",
+      "resource": "parallel_axis_fractional_dividers",
+      "stage": 0,
+      "latency": 7,
+      "inputs": ["candidate"],
+      "outputs": ["point"]
+    }
+  ],
+  "dependencies": [],
+  "recurrences": [],
+  "external_transactions": [],
+  "control": {
+    "elastic": true,
+    "valid_pipeline_stages": 7,
+    "global_stall": false,
+    "flush_on_reset": true,
+    "transaction_id_carried": true,
+    "output_slot_reserved_before_start": true,
+    "rounding": "nearest_ties_away_from_zero"
+  },
+  "codegen": {
+    "generator": "tools/generate.py exact-snapshot backend",
+    "systemc": "generated/model/harris_systemc.cpp",
+    "systemverilog": "generated/rtl/harris_subpixel_core.sv",
+    "required_embedded_metadata": ["schedule_sha256", "generator_version"]
+  }
+}

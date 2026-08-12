@@ -1,0 +1,10 @@
+/build*/
+/flow/orfs/work/
+/project/.ccache/
+/verify/*/build/
+/verify/dma/header_c_test
+/verify/dma/header_cpp_test
+/verify/dma/runtime_test
+**/__pycache__/
+*.py[cod]
+

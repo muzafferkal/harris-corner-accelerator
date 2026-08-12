@@ -1,0 +1,281 @@
+{
+  "schema": "harris-verification-summary/1",
+  "snapshot_date": "2026-08-12",
+  "overall_status": "current_structural_checks_pass_retained_execution_predates_final_executable_changes",
+  "numerical_contract": {
+    "input": "640x480 tightly packed unsigned 8-bit monochrome",
+    "coordinate_format": "UQ10.6",
+    "coordinate_fraction_bits": 6,
+    "maximum_points": 33338,
+    "count_storage_bits": 16,
+    "count_written_last": true
+  },
+  "tool_images": {
+    "eda": {
+      "tag": "build-custom-accelerators-eda:2026.08",
+      "image_id": "sha256:d28c946f6594096e285990b760cf4bdf455e36ffdb74fafe566f529553fb4dd8"
+    },
+    "orfs": {
+      "image_id": "sha256:d954fb38c8e199e93e6b0d2d7e2b4f13ad5d38b26c15d1fcc8c06cc9684c3f30"
+    }
+  },
+  "current_structural_checks": {
+    "status": "pass",
+    "qualification": "These checks validate freshness and contract structure; they do not execute C++, SystemC, or RTL.",
+    "checks": [
+      {
+        "command": "python3 tools/generate.py --check",
+        "status": "pass",
+        "generator": "harris-generator/3",
+        "canonical_bindings": {
+          "scan_schedule": "abc5f6cd223ec2bae67648fd0be5b8f91dcfbe5f041b5c252b3b3edcfaf71b06",
+          "subpixel_schedule": "d4a7ce7db7d3dac0663b2583308e428c1010f2a044251678f08c970a0f84cd27",
+          "composition": "fef3d30f83da0df655457bc6dea0d1b8b6b8615702b32ab1df18d2505014fbc1",
+          "domain": "0934ab4c6f53bc54bc89e3df6e2cc7d1eb0f9a194480afaa6aceaef886239838",
+          "interface": "2377c0065d81c2d12f58452dc5a802e79b4b2f31bfb11e8aa358054c9c94749d"
+        }
+      },
+      {
+        "command": "python3 ../build-custom-accelerators/scripts/validate_schedule.py ir/harris-scan.schedule.json",
+        "status": "pass",
+        "canonical_sha256": "abc5f6cd223ec2bae67648fd0be5b8f91dcfbe5f041b5c252b3b3edcfaf71b06"
+      },
+      {
+        "command": "python3 ../build-custom-accelerators/scripts/validate_schedule.py ir/harris-subpixel-uq10p6.schedule.json",
+        "status": "pass",
+        "canonical_sha256": "d4a7ce7db7d3dac0663b2583308e428c1010f2a044251678f08c970a0f84cd27"
+      },
+      {
+        "command": "python3 ../build-custom-accelerators/scripts/validate_composition.py ir/harris-composition.json",
+        "status": "pass",
+        "canonical_sha256": "fef3d30f83da0df655457bc6dea0d1b8b6b8615702b32ab1df18d2505014fbc1"
+      },
+      {
+        "command": "python3 ../build-custom-accelerators/scripts/validate_domain_contract.py contract/domain.json",
+        "status": "pass",
+        "canonical_sha256": "0934ab4c6f53bc54bc89e3df6e2cc7d1eb0f9a194480afaa6aceaef886239838"
+      }
+    ]
+  },
+  "current_snapshot_hashes": {
+    "source": {
+      "src/harris_reference.cpp": "abe94de66ad4234cfdacba2cd5594425252038c26212b6e009bb135ef3390687",
+      "src/harris_stream_model.cpp": "73ed5781f20c796978069686ea67b27c617a8af29a00bf1e30174414018b14f2",
+      "runtime/harris_accel.c": "460f7df92e527f1892f649075e9984790aa3563aaa378752591f7731b4d8f254",
+      "runtime/harris_verilated_backend.cpp": "33eca8f9a36824342028a8de6fc358f0b403bbd238df8c18b2ae1fdb31d26d9f",
+      "include/harris_accel.h": "734f78cd3aafec54cd37898beb4dd012b80ff97a7b4079ede895eb4a5df4d7e1",
+      "include/harris_accel_regs.h": "dc9046afe6ea9842019e059af9f7cbf7d2f469f50c24a9095abc6446d3f9c242",
+      "include/harris_verilated_backend.h": "b500694897f30fa4cd97a1d20ccdcbff7729e3771c43fd1ffe51eaa81376feae"
+    },
+    "test_harness": {
+      "verify/e2e/harris_accel_e2e_tb.cpp": "73b85490e484f1c5a55aa44636c1743bf02a9e74feda406e91fc3f1b3068699b"
+    },
+    "generator": {
+      "tools/generate.py": "8aa17d74cdac4832afb79ac6d933ee11a72a6d9aa45cf2df521652a1025d5974",
+      "version": "harris-generator/3"
+    },
+    "contracts": {
+      "ir/harris-scan.schedule.json": "84652178e4311c4232df018751f7787e5cc8b96f2b517207284c3c21c5cf8f4d",
+      "ir/harris-subpixel-uq10p6.schedule.json": "5e3a9732115268e691c3bcc03afdf352e445109d6701b816a77f0889774137a6",
+      "ir/harris-composition.json": "04d172c82ae1cb06c3dff59eea2df957c31ccfaad70becde91c851be4cb83549",
+      "contract/domain.json": "7855f080deaa9b9d5478bce72b6ee274bb34265c57f94a3360ec06ce2fc6e03c",
+      "contract/interface-contract.json": "e01fe849c28867955f2aba4a9791d9946dfb696385525782e0400ccda135f89a"
+    },
+    "generated": {
+      "generated/include/harris_generated_metadata.h": "775b2755f4432ac352c80b0fd6c45e65d860e5d1a5f8da4a226e0da4e606e28d",
+      "generated/rtl/harris_schedule_pkg.sv": "cac435a4317b3ec5ddaa5548b3f87a8d1c5f67d43438d50e1bc434b345bc30fe",
+      "generated/rtl/harris_candidate_pkg.sv": "45f2f2db66bb5c2182fea065f7ff5ebb04083b7cf042c482dee534fe38ac3fee",
+      "generated/rtl/harris_candidate_fifo.sv": "da70b2ddb287bda67ccc8f924df4942443b2e39d5df92441e10f8705f4ee0d02",
+      "generated/rtl/harris_core.sv": "d6e7f125f749b3b1041dc5eda0adc7dfaa93b09c6ed26b8fbf39dae48501baca",
+      "generated/rtl/harris_scan_core.sv": "2dcd7df0ada445961f6db14d8ce8059e9a26dad748ae604743051905b7f819aa",
+      "generated/rtl/harris_subpixel_core.sv": "28fc6b1bec5ae9fff45e1b0cfef964165fc6b26e838a7113f5a77e5541fea8c5",
+      "generated/rtl/harris_accel_dma_shell.sv": "6183026c6846c9ff0049dc7f6e37b914d5fa03a96be9b4388411833f9db07fee",
+      "generated/rtl/harris_accel_top.sv": "794339ed8ff792fb28c1cd4a46672d90d55cc922e38912ae242682b9ad214e2c",
+      "generated/model/harris_systemc.cpp": "5b3a7ff4bbe55e25eea9d2317eed5a8c009c2f91fde8b8a0400b829da30e13f8",
+      "generated/model/harris_systemc.h": "0abee20cb417f400cf9f27768a6ea5021c7d8f26b13a182f8aaaf0dd1f1d34d6"
+    }
+  },
+  "retained_development_evidence": [
+    {
+      "id": "cpp_reference",
+      "status": "pass_reported_not_bound_to_final_snapshot_hashes",
+      "coverage": [
+        "null and alias errors",
+        "constant images",
+        "directed rectangle",
+        "right-edge coordinate non-wrap",
+        "deterministic random image"
+      ]
+    },
+    {
+      "id": "cycle_and_systemc_differential",
+      "status": "pass_reported_before_final_systemc_start_reset_fifo_and_tag_edits",
+      "coverage": [
+        "exact golden comparison",
+        "randomized backpressure",
+        "pre-edge handshake semantics",
+        "subpixel latency and replacement acceptance"
+      ],
+      "current_changes_not_rerun": [
+        "an accepted START edge does not also consume a presented input pixel",
+        "reset publishes idle and drained without falsely publishing scan completion",
+        "input acceptance uses pre-edge FIFO-full state",
+        "16-bit command-tag propagation through the SystemC adapter"
+      ]
+    },
+    {
+      "id": "verilator_subpixel",
+      "status": "pass_retained_current_subpixel_executable_diff_is_empty_but_current_harness_not_rerun",
+      "vectors": 504,
+      "no_stall_latency_accepted_edges": 7,
+      "initiation_interval_accepted_edges": 7,
+      "coverage": [
+        "UQ10.6 rounding",
+        "boundary values",
+        "output backpressure"
+      ],
+      "qualification": "The archived routed subpixel source differs from the current generated subpixel source only in comments, but the complete current verification snapshot was not rerun."
+    },
+    {
+      "id": "verilator_full_compute_core",
+      "status": "pass_reported_before_final_command_id_terminal_and_generator_v3_edits",
+      "full_vga_cases": [
+        {"name": "constant_127", "points": 0, "cycles": 351097},
+        {"name": "center_rectangle", "points": 4, "cycles": 350655},
+        {"name": "right_rectangle", "points": 4, "cycles": 350898},
+        {"name": "deterministic_random", "points": 6775, "cycles": 350883}
+      ],
+      "coverage": [
+        "exact C++ golden point words",
+        "randomized input bubbles",
+        "randomized output stalls"
+      ]
+    },
+    {
+      "id": "dma_shell_and_c_runtime",
+      "status": "pass_reported_before_final_dma_terminal_runtime_and_generator_v3_edits",
+      "coverage": [
+        "MMIO and error cases",
+        "UQ10.6 byte packing",
+        "payload responses before count request",
+        "count response before DONE/IRQ",
+        "DMA error and abort drain",
+        "strict C/C++ ABI compilation",
+        "fake-MMIO C runtime"
+      ],
+      "current_changes_not_rerun": [
+        "16-bit command IDs and rejection of nonzero strobed MMIO upper bits",
+        "abort cancels a pending but unaccepted final-count request while an accepted count request remains drain-only",
+        "terminal-event races suppress same-edge read, point-write, and commit generation",
+        "Verilated backend resets command-scoped protocol state for sequential submissions",
+        "runtime and Verilated collection reject error, abort, or mismatched command completion before accepting output"
+      ]
+    },
+    {
+      "id": "integrated_verilator_mmio_dma_compute",
+      "status": "pass_retained_report_predates_final_executable_and_generator_v3_edits",
+      "command": "make -C verify/e2e test",
+      "evidence": {
+        "path": "reports/e2e-verilator.txt",
+        "sha256": "c8f30d13e2eb8a987d5ccce2d652236d64a038850813446dc17e98e63bac335f",
+        "source_hashes_recorded_by_report": false
+      },
+      "directed_vga": {
+        "exact_points_matched": 8,
+        "expected_points": 8,
+        "cycles": 462953,
+        "dma_read_beats_64bit": 38400,
+        "dma_writes": 13,
+        "payload_write_beats": 12,
+        "count_write_beats": 1,
+        "count_request_cycle": 462942,
+        "count_response_cycle": 462945,
+        "bytes_read": 307200,
+        "count_last": "pass",
+        "quiescence": "pass",
+        "completion_irq": "pass"
+      },
+      "abort_with_response_outstanding": {
+        "status": "pass_reported_but_outstanding_response_condition_not_proven_by_retained_harness",
+        "retirement_cycle": 230,
+        "read_requests_before_abort": 17,
+        "count_transaction_issued": false,
+        "dma_and_core_quiescent_before_terminal_status": true,
+        "qualification": "The retained harness issued ABORT after a fixed amount of progress; it did not synchronize to an observable delayed read response and therefore is not proof of that directed race."
+      },
+      "current_test_change_not_rerun": "The current backend exposes a single-cycle step plus pending-read and remaining-delay observability; the E2E abort scenario now waits for a real pending read response with at least two delay cycles, verifies it remains outstanding across ABORT, then checks drain, aborted collection rejection, zero count, no count transaction, quiescence, and IRQ.",
+      "qualification": "This is valid evidence for the development snapshot that produced it, but the report did not record input hashes and predates the final 16-bit command-ID propagation/rejection, commit-phase abort and terminal-race handling, sequential-command backend state reset, error-aware collection, synchronized delayed-read abort test, and generator/3 output."
+    },
+    {
+      "id": "candidate_fifo_bounded_formal",
+      "status": "pass_exact_older_hash_current_hash_not_rerun",
+      "evidence": "reports/formal/formal-summary.txt",
+      "proved_source_sha256": "ed69a0b1cae7e32bc7c29d028beae565fbb32772434c327627342988963ab176",
+      "current_source_sha256": "da70b2ddb287bda67ccc8f924df4942443b2e39d5df92441e10f8705f4ee0d02",
+      "horizon_clock_steps": 16,
+      "solver": "Boolector",
+      "scope": "DEPTH=4, WIDTH=8 bounded local FIFO safety/order; not unbounded liveness or complete accelerator numerical equivalence"
+    },
+    {
+      "id": "routed_subpixel_asap7",
+      "status": "pass_exact_archived_route_inputs",
+      "evidence": "reports/physical/run-manifest.json",
+      "scope": "harris_subpixel_core only",
+      "clock_target_ps": 1000,
+      "setup_worst_slack_ps": 243.124,
+      "hold_worst_slack_ps": 4.7284,
+      "setup_tns_ps": 0,
+      "hold_tns_ps": 0,
+      "electrical_violations": 0,
+      "detailed_route_drc_violations": 0,
+      "power_w": 0.00167282,
+      "power_qualification": "vectorless estimate, not workload-measured power"
+    }
+  ],
+  "current_snapshot_execution_rerun": {
+    "status": "not_executed",
+    "reason": "The host lacks the compiler/EDA tools and the environment's container execution approval-credit pool was exhausted.",
+    "material_changes_since_retained_execution": [
+      "command ID is consistently 16-bit through ABI, MMIO, scan candidate, subpixel point, and completion",
+      "nonzero MMIO COMMAND_ID upper write bits are rejected",
+      "candidate meaningful width is 253 bits with reserved bits 255:253",
+      "SystemC gives accepted START its own edge, reports reset as idle and drained without scan completion, samples FIFO acceptance from pre-edge state, and carries command tags",
+      "DMA abort can cancel a final-count request that is pending but not yet accepted, while accepted requests drain to a response",
+      "terminal-event races suppress new read, point-write, and count-commit traffic on the terminal edge",
+      "the Verilated backend clears command-scoped protocol state between sequential submissions",
+      "runtime and Verilated collection require successful, quiesced, matching-command completion before accepting output",
+      "verification-only backend step and read-response-delay observability let the E2E abort test synchronize to a real pending response with at least two cycles of delay before asserting ABORT",
+      "generator/3 fail-closes on exact reviewed scan, subpixel, composition, domain, and interface contracts and refreshes all generated provenance"
+    ],
+    "required_commands": [
+      "ctest --test-dir build-container --output-on-failure",
+      "make -C verify/verilator test",
+      "make -C verify/dma test",
+      "make -C verify/e2e test",
+      "sby -f formal/fifo_prove.sby",
+      "sby -f formal/fifo_cover.sby"
+    ]
+  },
+  "performance_evidence": {
+    "cpu_benchmark": {
+      "status": "measured",
+      "median_us_per_frame": 3345.59,
+      "minimum_us_per_frame": 3329.24,
+      "maximum_us_per_frame": 3360.62,
+      "frames": 10,
+      "evidence": "analysis/benchmark.txt"
+    },
+    "accelerator_candidate": {
+      "status": "modeled_not_measured",
+      "application_speedup": 9.299504256361434,
+      "evidence": "analysis/ranking.json"
+    }
+  },
+  "known_scope_limits": [
+    "The routed physical result covers only harris_subpixel_core.",
+    "The full scan actor needs concrete SRAM macro wrappers and macro timing/physical integration.",
+    "The physical result is a single ASAP7 research corner, not multi-corner foundry signoff.",
+    "A real RISC-V SoC needs an AXI or TileLink adapter, DMA mapping/IOMMU handling, and cache coherence or maintenance.",
+    "The generic DMA shell is single-beat and permits only one read and one write outstanding."
+  ]
+}

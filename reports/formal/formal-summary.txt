@@ -1,0 +1,44 @@
+Harris candidate FIFO bounded formal result
+============================================
+
+Executed proof RTL SHA-256:
+  ed69a0b1cae7e32bc7c29d028beae565fbb32772434c327627342988963ab176
+
+Current copied RTL SHA-256:
+  da70b2ddb287bda67ccc8f924df4942443b2e39d5df92441e10f8705f4ee0d02
+
+The current generator/3 copy differs from the proved source in regenerated
+generator/provenance banners, a DEPTH>=2 pointer-width guard, and constant
+elaboration checks requiring DEPTH>=2 and a power-of-two depth. At the formally
+instantiated DEPTH=4 its sequential and combinational FIFO logic is unchanged.
+A requested rerun was not executed because the environment rejected further
+container execution after its approval-credit pool was exhausted; the retained
+PASS logs therefore identify the exact older source hash above rather than
+implying a run that did not occur.
+
+Tool image:
+  build-custom-accelerators-eda:2026.08
+
+Safety BMC:
+  SymbiYosys + yosys-smtbmc + Boolector
+  Horizon: 16 clock steps
+  Result: PASS
+  Elapsed solver time: 4 seconds
+
+Properties checked for unconstrained input valid/data, output ready, and clear:
+  - DUT occupancy equals an independent reference queue count
+  - empty/full/in_ready/out_valid agree with reference occupancy
+  - occupancy never exceeds depth
+  - nonempty head data equals the independent reference queue head
+  - a valid output and its payload remain stable while stalled
+
+Reachability cover:
+  Result: PASS
+  simultaneous push/pop reached at step 2
+  full occupancy reached at step 5
+  nonempty wrapped read/write pointers reached at step 5
+
+Scope:
+  WIDTH=8, DEPTH=4 instance of the same parameterized RTL used at WIDTH=256,
+  DEPTH=256. This is a bounded local safety/order proof, not an unbounded
+  liveness proof and not numerical equivalence of the complete accelerator.

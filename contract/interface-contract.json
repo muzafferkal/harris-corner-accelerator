@@ -1,0 +1,122 @@
+{
+  "schema": "accelerator-interface/1",
+  "name": "harris_vga_accelerator",
+  "version": 1,
+  "host": {
+    "isa": "riscv",
+    "xlen_supported": [32, 64],
+    "byte_order": "little",
+    "register_access_width_bits": 32,
+    "address_register_width_bits": 64,
+    "mmio_base": "platform-assigned",
+    "address_commit": "all command fields are snapshotted by an accepted START"
+  },
+  "coordinate_format": {
+    "name": "UQ10.6",
+    "signed": false,
+    "word_bits": 16,
+    "fraction_bits": 6,
+    "units": "pixels",
+    "applies_to": ["x", "y"]
+  },
+  "address_space": {
+    "kind": "iova_or_physical_dma_address",
+    "process_virtual_pointer_allowed": false,
+    "bare_metal_pointer_allowed": "only when the pointer value is the DMA-visible address",
+    "address_width_bits": 64,
+    "minimum_alignment_bytes": 8,
+    "mapped_extent_required": true,
+    "overflow_checked_ranges": true,
+    "source_destination_overlap": "rejected"
+  },
+  "registers": [
+    {"name": "ID", "offset": 0, "access": "ro", "reset": 1212240466},
+    {"name": "VERSION", "offset": 4, "access": "ro", "reset": 65536},
+    {"name": "CAPABILITIES", "offset": 8, "access": "ro", "reset": 127},
+    {"name": "CONTROL", "offset": 12, "access": "wo", "fields": {"start": 0, "abort": 1, "clear_flags": 2}},
+    {"name": "STATUS", "offset": 16, "access": "ro", "reset": 32, "fields": {"busy": 0, "done": 1, "error": 2, "aborted": 3, "irq_pending": 4, "dma_quiesced": 5, "scan_finished": 6}},
+    {"name": "IRQ_ENABLE", "offset": 20, "access": "rw", "reset": 0},
+    {"name": "IRQ_STATUS", "offset": 24, "access": "rw1c", "reset": 0},
+    {"name": "COMMAND_ID", "offset": 28, "access": "rw", "reset": 0, "value_bits": 16, "upper_write_bits": "must_be_zero_or_reject", "read_upper_bits": 0},
+    {"name": "INPUT_ADDR_LO", "offset": 32, "access": "rw", "reset": 0},
+    {"name": "INPUT_ADDR_HI", "offset": 36, "access": "rw", "reset": 0},
+    {"name": "OUTPUT_ADDR_LO", "offset": 40, "access": "rw", "reset": 0},
+    {"name": "OUTPUT_ADDR_HI", "offset": 44, "access": "rw", "reset": 0},
+    {"name": "OUTPUT_CAPACITY", "offset": 48, "access": "rw", "reset": 33338},
+    {"name": "THRESHOLD_LO", "offset": 52, "access": "rw", "reset": 3705032704},
+    {"name": "THRESHOLD_HI", "offset": 56, "access": "rw", "reset": 1},
+    {"name": "IMAGE_GEOMETRY", "offset": 60, "access": "rw", "reset": 31457920},
+    {"name": "LAST_ERROR", "offset": 64, "access": "ro", "reset": 0},
+    {"name": "POINTS_WRITTEN", "offset": 68, "access": "ro", "reset": 0},
+    {"name": "BYTES_READ", "offset": 72, "access": "ro", "reset": 0},
+    {"name": "BYTES_WRITTEN", "offset": 76, "access": "ro", "reset": 0},
+    {"name": "COMPLETED_COMMAND", "offset": 80, "access": "ro", "reset": 0, "value_bits": 16, "read_upper_bits": 0},
+    {"name": "SCRATCH", "offset": 84, "access": "rw", "reset": 0},
+    {"name": "BLOCK_BYTES", "offset": 88, "access": "ro", "reset": 92}
+  ],
+  "command": {
+    "queue_depth": 1,
+    "initial_reset_state": "busy=done=error=aborted=irq_pending=0 and dma_quiesced=1 after reset isolation",
+    "start_acceptance": "accept only when busy=0 and dma_quiesced=1",
+    "argument_writes_while_busy": "reject without changing active or latched context",
+    "busy_lifetime": "accepted START through final response or error/abort drain",
+    "terminal_flags": "sticky until clear_flags or the next accepted command",
+    "buffer_release": "CPU may unmap, free, or reuse either buffer only after dma_quiesced is observed with acquire ordering",
+    "restart": "not before prior command is dma_quiesced",
+    "software_timeout": "retains device ownership; software aborts and waits for dma_quiesced",
+    "external_reset": "platform must cancel or isolate the DMA master before asserting reset and retain mappings until the out-of-band isolation acknowledgement"
+  },
+  "buffers": [
+    {
+      "name": "input_image",
+      "direction": "input",
+      "address_registers": ["INPUT_ADDR_LO", "INPUT_ADDR_HI"],
+      "format": "640x480 tightly packed unsigned 8-bit monochrome",
+      "extent_bytes": 307200,
+      "ownership": "device from accepted START through dma_quiesced"
+    },
+    {
+      "name": "output_points",
+      "direction": "output",
+      "address_registers": ["OUTPUT_ADDR_LO", "OUTPUT_ADDR_HI"],
+      "format": "uint16 count followed by interleaved uint16 UQ10.6 x,y words",
+      "extent": "2 + 4*OUTPUT_CAPACITY bytes",
+      "maximum_capacity": 33338,
+      "ownership": "device from accepted START through dma_quiesced",
+      "visibility": "point payload responses complete before the final count write is issued"
+    }
+  ],
+  "dma_master": {
+    "abstract_protocol": "single-beat split-transaction ready-valid memory master",
+    "bus_adapter": "platform-selected, normally AXI4",
+    "data_width_bits": 64,
+    "maximum_outstanding_reads": 1,
+    "maximum_outstanding_writes": 1,
+    "read_responses_may_reorder": false,
+    "write_completion_requires_response": true,
+    "partial_writes": "8-bit byte strobes",
+    "bus_errors_are_fatal_for_current_command": true,
+    "quiescence_requires": "no accepted or presented transaction can access command buffers now or later",
+    "reset_scope": "rst_ni clears local bookkeeping and therefore requires platform fabric isolation; it is not an in-band drain operation"
+  },
+  "completion": {
+    "point_order": "raster order",
+    "point_payload_before_count": true,
+    "count_write_strobe": 3,
+    "count_write_address": "OUTPUT_ADDR",
+    "done_after_final_count_response": true,
+    "irq_after_done": true,
+    "count_on_error_or_abort": "not requested for abort or errors detected before commit; unspecified if the final count write itself receives an error response, so software must require successful DONE without ERROR"
+  },
+  "coherency": {
+    "supported_modes": ["hardware_coherent", "software_managed_noncoherent", "uncached_dma_buffers"],
+    "launch_ordering": "input/cache writes visible before START",
+    "completion_ordering": "output DMA writes visible before CPU reads count"
+  },
+  "interrupt": {
+    "present": true,
+    "kind": "level_high",
+    "sources": ["done", "error", "aborted"],
+    "polling_supported": true
+  }
+}

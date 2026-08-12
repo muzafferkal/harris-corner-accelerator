@@ -1,0 +1,1156 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.66+154 (git sha1 23aadd92a, Release, Clang /usr/bin/clang++ 18.1.8)
+
+-- Executing script file `flow/synth_subpixel.ys' --
+
+1. Executing SLANG frontend.
+
+1.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\harris_subpixel_core.$33'.
+Cleaned up 1 empty switch.
+
+1.2. Executing TRIBUF pass.
+
+1.3. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 15 switch rules as full_case in process $33 in module harris_subpixel_core.
+Removed a total of 0 dead cases.
+
+1.4. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 27 redundant assignments.
+Promoted 0 assignments to connections.
+
+1.5. Executing PROC_INIT pass (extract init attributes).
+
+1.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~19 debug messages>
+
+1.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\harris_subpixel_core.$33'.
+     1/60: $rounded_magnitude.rounded$61
+     2/60: $rounded_magnitude.rounded$62
+     3/60: $rounded_magnitude.rounded$48
+     4/60: $rounded_magnitude.rounded$49
+     5/60: $round_pending$74
+     6/60: $point_command_id$73
+     7/60: $point_y_uq10p6$72
+     8/60: $point_x_uq10p6$71
+     9/60: $point_valid$70
+    10/60: $round_pending$80
+    11/60: $iteration$43
+    12/60: $round_pending$42
+    13/60: $divider_busy$41
+    14/60: $quotient_y$85
+    15/60: $quotient_x$84
+    16/60: $remainder_y$83
+    17/60: $remainder_x$82
+    18/60: $iteration$81
+    19/60: $divider_busy$79
+    20/60: $point_command_id$78
+    21/60: $point_y_uq10p6$77
+    22/60: $point_x_uq10p6$76
+    23/60: $point_valid$75
+    24/60: $quotient_y$103
+    25/60: $quotient_x$102
+    26/60: $remainder_y$101
+    27/60: $remainder_x$100
+    28/60: $iteration$92
+    29/60: $divider_busy$90
+    30/60: $denominator_y$99
+    31/60: $denominator_x$98
+    32/60: $negative_y$97
+    33/60: $negative_x$96
+    34/60: $command_id$95
+    35/60: $coordinate_y$94
+    36/60: $coordinate_x$93
+    37/60: $round_pending$91
+    38/60: $point_command_id$89
+    39/60: $point_y_uq10p6$88
+    40/60: $point_x_uq10p6$87
+    41/60: $point_valid$86
+    42/60: $point_valid$37
+    43/60: $quotient_y$121
+    44/60: $quotient_x$120
+    45/60: $remainder_y$119
+    46/60: $remainder_x$118
+    47/60: $denominator_y$117
+    48/60: $denominator_x$116
+    49/60: $negative_y$115
+    50/60: $negative_x$114
+    51/60: $command_id$113
+    52/60: $coordinate_y$112
+    53/60: $coordinate_x$111
+    54/60: $iteration$110
+    55/60: $round_pending$109
+    56/60: $divider_busy$108
+    57/60: $point_command_id$107
+    58/60: $point_y_uq10p6$106
+    59/60: $point_x_uq10p6$105
+    60/60: $point_valid$104
+
+1.8. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 19 empty switches in `\harris_subpixel_core.$33'.
+Removing empty process `harris_subpixel_core.$33'.
+Cleaned up 19 empty switches.
+
+1.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module harris_subpixel_core.
+<suppressed ~10 debug messages>
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \harris_subpixel_core
+
+2.2. Analyzing design hierarchy..
+Top module:  \harris_subpixel_core
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module harris_subpixel_core.
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module harris_subpixel_core.
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\harris_subpixel_core'.
+Computing hashes of 216 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+Computing hashes of 213 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+Computing hashes of 212 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \harris_subpixel_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $procmux$64: \round_pending -> 1'0
+      Replacing known input bits on port A of cell $procmux$222: \divider_busy -> 1'0
+      Replacing known input bits on port A of cell $procmux$160: \divider_busy -> 1'1
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$404.
+    dead port 1/2 on $mux $procmux$399.
+    dead port 1/2 on $mux $procmux$391.
+    dead port 1/2 on $mux $procmux$383.
+    dead port 1/2 on $mux $procmux$375.
+    dead port 1/2 on $mux $procmux$367.
+    dead port 1/2 on $mux $procmux$359.
+    dead port 1/2 on $mux $procmux$352.
+    dead port 1/2 on $mux $procmux$345.
+    dead port 1/2 on $mux $procmux$338.
+    dead port 1/2 on $mux $procmux$331.
+    dead port 1/2 on $mux $procmux$324.
+    dead port 1/2 on $mux $procmux$317.
+    dead port 1/2 on $mux $procmux$310.
+    dead port 1/2 on $mux $procmux$303.
+    dead port 1/2 on $mux $procmux$296.
+    dead port 1/2 on $mux $procmux$289.
+    dead port 1/2 on $mux $procmux$282.
+    dead port 1/2 on $mux $procmux$275.
+    dead port 1/2 on $mux $procmux$268.
+    dead port 1/2 on $mux $procmux$265.
+    dead port 1/2 on $mux $procmux$258.
+    dead port 1/2 on $mux $procmux$255.
+    dead port 1/2 on $mux $procmux$248.
+    dead port 1/2 on $mux $procmux$245.
+    dead port 1/2 on $mux $procmux$238.
+    dead port 1/2 on $mux $procmux$235.
+    dead port 1/2 on $mux $procmux$228.
+    dead port 1/2 on $mux $procmux$225.
+    dead port 1/2 on $mux $procmux$218.
+    dead port 1/2 on $mux $procmux$215.
+    dead port 1/2 on $mux $procmux$208.
+    dead port 1/2 on $mux $procmux$205.
+    dead port 1/2 on $mux $procmux$198.
+    dead port 1/2 on $mux $procmux$195.
+    dead port 1/2 on $mux $procmux$188.
+    dead port 1/2 on $mux $procmux$185.
+    dead port 1/2 on $mux $procmux$178.
+    dead port 1/2 on $mux $procmux$175.
+    dead port 1/2 on $mux $procmux$168.
+    dead port 1/2 on $mux $procmux$165.
+    dead port 2/2 on $mux $procmux$162.
+    dead port 1/2 on $mux $procmux$156.
+    dead port 1/2 on $mux $procmux$153.
+    dead port 2/2 on $mux $procmux$150.
+    dead port 1/2 on $mux $procmux$144.
+    dead port 1/2 on $mux $procmux$141.
+    dead port 2/2 on $mux $procmux$138.
+    dead port 1/2 on $mux $procmux$132.
+    dead port 1/2 on $mux $procmux$129.
+    dead port 1/2 on $mux $procmux$121.
+    dead port 1/2 on $mux $procmux$118.
+    dead port 1/2 on $mux $procmux$115.
+    dead port 1/2 on $mux $procmux$109.
+    dead port 1/2 on $mux $procmux$106.
+    dead port 1/2 on $mux $procmux$103.
+    dead port 1/2 on $mux $procmux$97.
+    dead port 1/2 on $mux $procmux$94.
+    dead port 1/2 on $mux $procmux$91.
+    dead port 1/2 on $mux $procmux$85.
+    dead port 1/2 on $mux $procmux$82.
+    dead port 1/2 on $mux $procmux$79.
+    dead port 1/2 on $mux $procmux$73.
+    dead port 1/2 on $mux $procmux$70.
+    dead port 1/2 on $mux $procmux$67.
+    dead port 1/2 on $mux $procmux$46.
+    dead port 1/2 on $mux $procmux$43.
+    dead port 1/2 on $mux $procmux$40.
+    dead port 2/2 on $mux $procmux$37.
+    dead port 1/2 on $mux $procmux$35.
+    dead port 1/2 on $mux $procmux$15.
+    dead port 1/2 on $mux $procmux$12.
+    dead port 1/2 on $mux $procmux$9.
+    dead port 2/2 on $mux $procmux$6.
+    dead port 1/2 on $mux $procmux$4.
+Removed 75 multiplexer ports.
+<suppressed ~182 debug messages>
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \harris_subpixel_core.
+Performed a total of 0 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\harris_subpixel_core'.
+Computing hashes of 137 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+Removed a total of 0 cells.
+
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \harris_subpixel_core..
+Removed 0 unused cells and 300 unused wires.
+<suppressed ~17 debug messages>
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module harris_subpixel_core.
+<suppressed ~1 debug messages>
+
+4.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \harris_subpixel_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~101 debug messages>
+
+4.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \harris_subpixel_core.
+Performed a total of 0 changes.
+
+4.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\harris_subpixel_core'.
+Computing hashes of 126 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+Computing hashes of 124 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+4.13. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $driver$point_valid ($dff) from module harris_subpixel_core (D = $point_valid$86, Q = \point_valid, rval = 1'0).
+Adding SRST signal on $driver$point_x_uq10p6 ($dff) from module harris_subpixel_core (D = $point_x_uq10p6$87, Q = \point_x_uq10p6, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$479 ($sdff) from module harris_subpixel_core (D = $55y [16:1], Q = \point_x_uq10p6).
+Adding SRST signal on $driver$point_y_uq10p6 ($dff) from module harris_subpixel_core (D = $point_y_uq10p6$88, Q = \point_y_uq10p6, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$487 ($sdff) from module harris_subpixel_core (D = $68y [16:1], Q = \point_y_uq10p6).
+Adding SRST signal on $driver$point_command_id ($dff) from module harris_subpixel_core (D = $point_command_id$89, Q = \point_command_id, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$495 ($sdff) from module harris_subpixel_core (D = \command_id, Q = \point_command_id).
+Adding SRST signal on $driver$divider_busy ($dff) from module harris_subpixel_core (D = $divider_busy$90, Q = \divider_busy, rval = 1'0).
+Adding SRST signal on $driver$round_pending ($dff) from module harris_subpixel_core (D = $procmux$364_Y, Q = \round_pending, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$504 ($sdff) from module harris_subpixel_core (D = $procmux$126_Y, Q = \round_pending).
+Adding SRST signal on $driver$iteration ($dff) from module harris_subpixel_core (D = $iteration$81, Q = \iteration, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$512 ($sdff) from module harris_subpixel_core (D = $40y, Q = \iteration).
+Adding SRST signal on $driver$coordinate_x ($dff) from module harris_subpixel_core (D = $coordinate_x$93, Q = \coordinate_x, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$520 ($sdff) from module harris_subpixel_core (D = { 6'000000 \candidate_data [9:0] }, Q = \coordinate_x).
+Adding SRST signal on $driver$coordinate_y ($dff) from module harris_subpixel_core (D = $coordinate_y$94, Q = \coordinate_y, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$522 ($sdff) from module harris_subpixel_core (D = { 7'0000000 \candidate_data [18:10] }, Q = \coordinate_y).
+Adding SRST signal on $driver$command_id ($dff) from module harris_subpixel_core (D = $command_id$95, Q = \command_id, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$524 ($sdff) from module harris_subpixel_core (D = \candidate_data [252:237], Q = \command_id).
+Adding SRST signal on $driver$negative_x ($dff) from module harris_subpixel_core (D = $negative_x$96, Q = \negative_x, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$526 ($sdff) from module harris_subpixel_core (D = \candidate_data [127], Q = \negative_x).
+Adding SRST signal on $driver$negative_y ($dff) from module harris_subpixel_core (D = $negative_y$97, Q = \negative_y, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$528 ($sdff) from module harris_subpixel_core (D = \candidate_data [236], Q = \negative_y).
+Adding SRST signal on $driver$denominator_x ($dff) from module harris_subpixel_core (D = $denominator_x$98, Q = \denominator_x, rval = 54'000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$530 ($sdff) from module harris_subpixel_core (D = \candidate_data [126:73], Q = \denominator_x).
+Adding SRST signal on $driver$denominator_y ($dff) from module harris_subpixel_core (D = $denominator_y$99, Q = \denominator_y, rval = 54'000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$532 ($sdff) from module harris_subpixel_core (D = \candidate_data [235:182], Q = \denominator_y).
+Adding SRST signal on $driver$remainder_x ($dff) from module harris_subpixel_core (D = $procmux$293_Y [53:0], Q = \remainder_x [53:0], rval = 54'000000000000000000000000000000000000000000000000000000).
+Adding SRST signal on $driver$remainder_x ($dff) from module harris_subpixel_core (D = $procmux$202_Y [54], Q = \remainder_x [54], rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$535 ($sdff) from module harris_subpixel_core (D = \next_remainder_x [54], Q = \remainder_x [54]).
+Adding EN signal on $auto$ff.cc:337:slice$534 ($sdff) from module harris_subpixel_core (D = $procmux$293_Y [53:0], Q = \remainder_x [53:0]).
+Adding SRST signal on $driver$remainder_y ($dff) from module harris_subpixel_core (D = $procmux$286_Y [53:0], Q = \remainder_y [53:0], rval = 54'000000000000000000000000000000000000000000000000000000).
+Adding SRST signal on $driver$remainder_y ($dff) from module harris_subpixel_core (D = $procmux$192_Y [54], Q = \remainder_y [54], rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$543 ($sdff) from module harris_subpixel_core (D = \next_remainder_y [54], Q = \remainder_y [54]).
+Adding EN signal on $auto$ff.cc:337:slice$542 ($sdff) from module harris_subpixel_core (D = $procmux$286_Y [53:0], Q = \remainder_y [53:0]).
+Adding SRST signal on $driver$quotient_x ($dff) from module harris_subpixel_core (D = $procmux$182_Y, Q = \quotient_x, rval = 7'0000000).
+Adding EN signal on $auto$ff.cc:337:slice$550 ($sdff) from module harris_subpixel_core (D = { \quotient_x [5:0] \subtract_x }, Q = \quotient_x).
+Adding SRST signal on $driver$quotient_y ($dff) from module harris_subpixel_core (D = $procmux$172_Y, Q = \quotient_y, rval = 7'0000000).
+Adding EN signal on $auto$ff.cc:337:slice$554 ($sdff) from module harris_subpixel_core (D = { \quotient_y [5:0] \subtract_y }, Q = \quotient_y).
+Setting constant 0-bit at position 9 on $auto$ff.cc:337:slice$523 ($sdffe) from module harris_subpixel_core.
+Setting constant 0-bit at position 10 on $auto$ff.cc:337:slice$523 ($sdffe) from module harris_subpixel_core.
+Setting constant 0-bit at position 11 on $auto$ff.cc:337:slice$523 ($sdffe) from module harris_subpixel_core.
+Setting constant 0-bit at position 12 on $auto$ff.cc:337:slice$523 ($sdffe) from module harris_subpixel_core.
+Setting constant 0-bit at position 13 on $auto$ff.cc:337:slice$523 ($sdffe) from module harris_subpixel_core.
+Setting constant 0-bit at position 14 on $auto$ff.cc:337:slice$523 ($sdffe) from module harris_subpixel_core.
+Setting constant 0-bit at position 15 on $auto$ff.cc:337:slice$523 ($sdffe) from module harris_subpixel_core.
+Setting constant 0-bit at position 10 on $auto$ff.cc:337:slice$521 ($sdffe) from module harris_subpixel_core.
+Setting constant 0-bit at position 11 on $auto$ff.cc:337:slice$521 ($sdffe) from module harris_subpixel_core.
+Setting constant 0-bit at position 12 on $auto$ff.cc:337:slice$521 ($sdffe) from module harris_subpixel_core.
+Setting constant 0-bit at position 13 on $auto$ff.cc:337:slice$521 ($sdffe) from module harris_subpixel_core.
+Setting constant 0-bit at position 14 on $auto$ff.cc:337:slice$521 ($sdffe) from module harris_subpixel_core.
+Setting constant 0-bit at position 15 on $auto$ff.cc:337:slice$521 ($sdffe) from module harris_subpixel_core.
+
+4.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \harris_subpixel_core..
+Removed 42 unused cells and 45 unused wires.
+<suppressed ~43 debug messages>
+
+4.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module harris_subpixel_core.
+<suppressed ~2 debug messages>
+
+4.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \harris_subpixel_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~48 debug messages>
+
+4.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \harris_subpixel_core.
+Performed a total of 0 changes.
+
+4.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\harris_subpixel_core'.
+Computing hashes of 105 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+Computing hashes of 95 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+Computing hashes of 93 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+<suppressed ~36 debug messages>
+Removed a total of 12 cells.
+
+4.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \harris_subpixel_core..
+Removed 0 unused cells and 12 unused wires.
+<suppressed ~1 debug messages>
+
+4.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module harris_subpixel_core.
+
+4.23. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.24. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \harris_subpixel_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~48 debug messages>
+
+4.25. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \harris_subpixel_core.
+Performed a total of 0 changes.
+
+4.26. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\harris_subpixel_core'.
+Computing hashes of 93 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+Removed a total of 0 cells.
+
+4.27. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.28. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \harris_subpixel_core..
+
+4.29. Executing OPT_EXPR pass (perform const folding).
+Optimizing module harris_subpixel_core.
+
+4.30. Finished fast OPT passes. (There is nothing left to do.)
+
+5. Executing SYNTH pass.
+
+5.1. Executing HIERARCHY pass (managing design hierarchy).
+
+5.1.1. Analyzing design hierarchy..
+Top module:  \harris_subpixel_core
+
+5.1.2. Analyzing design hierarchy..
+Top module:  \harris_subpixel_core
+Removed 0 unused modules.
+
+5.2. Executing PROC pass (convert processes to netlists).
+
+5.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+5.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+5.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+5.2.4. Executing PROC_INIT pass (extract init attributes).
+
+5.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+5.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+5.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+5.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+5.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+5.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+5.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+5.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module harris_subpixel_core.
+
+5.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module harris_subpixel_core.
+
+5.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \harris_subpixel_core..
+
+5.5. Executing CHECK pass (checking for obvious problems).
+Checking module harris_subpixel_core...
+Found and reported 0 problems.
+
+5.6. Executing OPT pass (performing simple optimizations).
+
+5.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module harris_subpixel_core.
+
+5.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\harris_subpixel_core'.
+Computing hashes of 93 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+Removed a total of 0 cells.
+
+5.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \harris_subpixel_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~48 debug messages>
+
+5.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \harris_subpixel_core.
+Performed a total of 0 changes.
+
+5.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\harris_subpixel_core'.
+Computing hashes of 93 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+Removed a total of 0 cells.
+
+5.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \harris_subpixel_core..
+
+5.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module harris_subpixel_core.
+
+5.6.9. Finished fast OPT passes. (There is nothing left to do.)
+
+5.7. Executing FSM pass (extract and optimize FSM).
+
+5.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+5.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+5.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+5.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \harris_subpixel_core..
+
+5.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+5.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+5.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+5.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+5.8. Executing OPT pass (performing simple optimizations).
+
+5.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module harris_subpixel_core.
+
+5.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\harris_subpixel_core'.
+Computing hashes of 93 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+Removed a total of 0 cells.
+
+5.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \harris_subpixel_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~48 debug messages>
+
+5.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \harris_subpixel_core.
+Performed a total of 0 changes.
+
+5.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\harris_subpixel_core'.
+Computing hashes of 93 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+Removed a total of 0 cells.
+
+5.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \harris_subpixel_core..
+
+5.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module harris_subpixel_core.
+
+5.8.9. Finished fast OPT passes. (There is nothing left to do.)
+
+5.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 2) from port B of cell harris_subpixel_core.$auto$opt_dff.cc:235:make_patterns_logic$507 ($ne).
+Removed top 1 bits (of 55) from port B of cell harris_subpixel_core.$12 ($sub).
+Removed top 1 bits (of 55) from port B of cell harris_subpixel_core.$15 ($sub).
+Removed top 2 bits (of 3) from port B of cell harris_subpixel_core.$40 ($add).
+Removed top 1 bits (of 55) from port B of cell harris_subpixel_core.$46 ($ge).
+Removed top 1 bits (of 8) from port A of cell harris_subpixel_core.$47 ($add).
+Removed top 7 bits (of 8) from port B of cell harris_subpixel_core.$47 ($add).
+Removed top 24 bits (of 32) from port A of cell harris_subpixel_core.$50 ($gt).
+Removed top 25 bits (of 32) from port B of cell harris_subpixel_core.$50 ($gt).
+Removed top 6 bits (of 24) from port A of cell harris_subpixel_core.$52 ($sub).
+Removed top 16 bits (of 24) from port B of cell harris_subpixel_core.$52 ($sub).
+Converting cell harris_subpixel_core.$52 ($sub) from signed to unsigned.
+Removed top 5 bits (of 24) from port Y of cell harris_subpixel_core.$52 ($sub).
+Removed top 1 bits (of 18) from port A of cell harris_subpixel_core.$52 ($sub).
+Removed top 1 bits (of 8) from port B of cell harris_subpixel_core.$52 ($sub).
+Removed top 1 bits (of 19) from port Y of cell harris_subpixel_core.$52 ($sub).
+Removed top 6 bits (of 24) from port A of cell harris_subpixel_core.$53 ($add).
+Removed top 16 bits (of 24) from port B of cell harris_subpixel_core.$53 ($add).
+Converting cell harris_subpixel_core.$53 ($add) from signed to unsigned.
+Removed top 5 bits (of 24) from port Y of cell harris_subpixel_core.$53 ($add).
+Removed top 1 bits (of 18) from port A of cell harris_subpixel_core.$53 ($add).
+Removed top 1 bits (of 8) from port B of cell harris_subpixel_core.$53 ($add).
+Removed top 1 bits (of 19) from port Y of cell harris_subpixel_core.$53 ($add).
+Converting cell harris_subpixel_core.$55 ($add) from unsigned to signed.
+Removed top 8 bits (of 32) from port A of cell harris_subpixel_core.$55 ($add).
+Removed top 30 bits (of 32) from port B of cell harris_subpixel_core.$55 ($add).
+Removed top 15 bits (of 32) from port Y of cell harris_subpixel_core.$55 ($add).
+Removed top 7 bits (of 24) from port A of cell harris_subpixel_core.$55 ($add).
+Removed top 1 bits (of 55) from port B of cell harris_subpixel_core.$59 ($ge).
+Removed top 1 bits (of 8) from port A of cell harris_subpixel_core.$60 ($add).
+Removed top 7 bits (of 8) from port B of cell harris_subpixel_core.$60 ($add).
+Removed top 24 bits (of 32) from port A of cell harris_subpixel_core.$63 ($gt).
+Removed top 25 bits (of 32) from port B of cell harris_subpixel_core.$63 ($gt).
+Removed top 7 bits (of 24) from port A of cell harris_subpixel_core.$65 ($sub).
+Removed top 16 bits (of 24) from port B of cell harris_subpixel_core.$65 ($sub).
+Converting cell harris_subpixel_core.$65 ($sub) from signed to unsigned.
+Removed top 6 bits (of 24) from port Y of cell harris_subpixel_core.$65 ($sub).
+Removed top 1 bits (of 17) from port A of cell harris_subpixel_core.$65 ($sub).
+Removed top 1 bits (of 8) from port B of cell harris_subpixel_core.$65 ($sub).
+Removed top 1 bits (of 18) from port Y of cell harris_subpixel_core.$65 ($sub).
+Removed top 7 bits (of 24) from port A of cell harris_subpixel_core.$66 ($add).
+Removed top 16 bits (of 24) from port B of cell harris_subpixel_core.$66 ($add).
+Converting cell harris_subpixel_core.$66 ($add) from signed to unsigned.
+Removed top 6 bits (of 24) from port Y of cell harris_subpixel_core.$66 ($add).
+Removed top 1 bits (of 17) from port A of cell harris_subpixel_core.$66 ($add).
+Removed top 1 bits (of 8) from port B of cell harris_subpixel_core.$66 ($add).
+Removed top 1 bits (of 18) from port Y of cell harris_subpixel_core.$66 ($add).
+Converting cell harris_subpixel_core.$68 ($add) from unsigned to signed.
+Removed top 8 bits (of 32) from port A of cell harris_subpixel_core.$68 ($add).
+Removed top 30 bits (of 32) from port B of cell harris_subpixel_core.$68 ($add).
+Removed top 15 bits (of 32) from port Y of cell harris_subpixel_core.$68 ($add).
+Removed top 7 bits (of 24) from port A of cell harris_subpixel_core.$68 ($add).
+Removed top 1 bits (of 55) from mux cell harris_subpixel_core.$procmux$286 ($mux).
+Removed top 1 bits (of 55) from mux cell harris_subpixel_core.$procmux$293 ($mux).
+Removed top 7 bits (of 24) from mux cell harris_subpixel_core.$54 ($mux).
+Removed top 7 bits (of 24) from mux cell harris_subpixel_core.$67 ($mux).
+Removed top 1 bits (of 55) from mux cell harris_subpixel_core.$procmux$192 ($mux).
+Removed top 1 bits (of 55) from mux cell harris_subpixel_core.$procmux$202 ($mux).
+Removed cell harris_subpixel_core.$auto$ff.cc:337:slice$546 ($sdffe).
+Removed cell harris_subpixel_core.$auto$ff.cc:337:slice$538 ($sdffe).
+Removed top 1 bits (of 55) from mux cell harris_subpixel_core.$13 ($mux).
+Removed top 1 bits (of 55) from mux cell harris_subpixel_core.$16 ($mux).
+Removed top 1 bits (of 18) from port Y of cell harris_subpixel_core.$52 ($sub).
+Removed top 1 bits (of 18) from port Y of cell harris_subpixel_core.$53 ($add).
+Removed top 1 bits (of 55) from port Y of cell harris_subpixel_core.$12 ($sub).
+Removed top 1 bits (of 55) from port A of cell harris_subpixel_core.$12 ($sub).
+Removed top 1 bits (of 55) from port Y of cell harris_subpixel_core.$15 ($sub).
+Removed top 1 bits (of 55) from port A of cell harris_subpixel_core.$15 ($sub).
+Removed top 1 bits (of 55) from wire harris_subpixel_core.$procmux$192_Y.
+Removed top 15 bits (of 32) from wire harris_subpixel_core.$68y.
+Removed top 7 bits (of 24) from wire harris_subpixel_core.$67y.
+Removed top 7 bits (of 24) from wire harris_subpixel_core.$66y.
+Removed top 1 bits (of 55) from wire harris_subpixel_core.$procmux$293_Y.
+Removed top 1 bits (of 55) from wire harris_subpixel_core.$procmux$202_Y.
+Removed top 15 bits (of 32) from wire harris_subpixel_core.$55y.
+Removed top 7 bits (of 24) from wire harris_subpixel_core.$54y.
+Removed top 7 bits (of 24) from wire harris_subpixel_core.$53y.
+Removed top 7 bits (of 24) from wire harris_subpixel_core.$52y.
+Removed top 1 bits (of 55) from wire harris_subpixel_core.$15y.
+Removed top 1 bits (of 55) from wire harris_subpixel_core.$12y.
+Removed top 1 bits (of 55) from wire harris_subpixel_core.$procmux$286_Y.
+
+5.10. Executing PEEPOPT pass (run peephole optimizers).
+
+5.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \harris_subpixel_core..
+Removed 0 unused cells and 13 unused wires.
+<suppressed ~1 debug messages>
+
+5.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module harris_subpixel_core:
+  creating $macc model for $68 ($add).
+  creating $macc model for $66 ($add).
+  creating $macc model for $65 ($sub).
+  creating $macc model for $60 ($add).
+  creating $macc model for $55 ($add).
+  creating $macc model for $53 ($add).
+  creating $macc model for $52 ($sub).
+  creating $macc model for $47 ($add).
+  creating $macc model for $40 ($add).
+  creating $macc model for $15 ($sub).
+  creating $macc model for $12 ($sub).
+  creating $alu model for $macc $12.
+  creating $alu model for $macc $15.
+  creating $alu model for $macc $40.
+  creating $alu model for $macc $47.
+  creating $alu model for $macc $52.
+  creating $alu model for $macc $53.
+  creating $alu model for $macc $55.
+  creating $alu model for $macc $60.
+  creating $alu model for $macc $65.
+  creating $alu model for $macc $66.
+  creating $alu model for $macc $68.
+  creating $alu model for $63 ($gt): new $alu
+  creating $alu model for $59 ($ge): new $alu
+  creating $alu model for $50 ($gt): new $alu
+  creating $alu model for $46 ($ge): new $alu
+  creating $alu cell for $46: $auto$alumacc.cc:512:replace_alu$577
+  creating $alu cell for $50: $auto$alumacc.cc:512:replace_alu$590
+  creating $alu cell for $59: $auto$alumacc.cc:512:replace_alu$601
+  creating $alu cell for $63: $auto$alumacc.cc:512:replace_alu$614
+  creating $alu cell for $68: $auto$alumacc.cc:512:replace_alu$625
+  creating $alu cell for $66: $auto$alumacc.cc:512:replace_alu$628
+  creating $alu cell for $65: $auto$alumacc.cc:512:replace_alu$631
+  creating $alu cell for $60: $auto$alumacc.cc:512:replace_alu$634
+  creating $alu cell for $55: $auto$alumacc.cc:512:replace_alu$637
+  creating $alu cell for $53: $auto$alumacc.cc:512:replace_alu$640
+  creating $alu cell for $52: $auto$alumacc.cc:512:replace_alu$643
+  creating $alu cell for $47: $auto$alumacc.cc:512:replace_alu$646
+  creating $alu cell for $40: $auto$alumacc.cc:512:replace_alu$649
+  creating $alu cell for $15: $auto$alumacc.cc:512:replace_alu$652
+  creating $alu cell for $12: $auto$alumacc.cc:512:replace_alu$655
+  created 15 $alu and 0 $macc cells.
+
+5.13. Executing SHARE pass (SAT-based resource sharing).
+
+5.14. Executing OPT pass (performing simple optimizations).
+
+5.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module harris_subpixel_core.
+<suppressed ~2 debug messages>
+
+5.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\harris_subpixel_core'.
+Computing hashes of 109 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+Removed a total of 0 cells.
+
+5.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \harris_subpixel_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~46 debug messages>
+
+5.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \harris_subpixel_core.
+Performed a total of 0 changes.
+
+5.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\harris_subpixel_core'.
+Computing hashes of 109 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+Removed a total of 0 cells.
+
+5.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \harris_subpixel_core..
+Removed 2 unused cells and 6 unused wires.
+<suppressed ~3 debug messages>
+
+5.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module harris_subpixel_core.
+
+5.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \harris_subpixel_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~46 debug messages>
+
+5.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \harris_subpixel_core.
+Performed a total of 0 changes.
+
+5.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\harris_subpixel_core'.
+Computing hashes of 107 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+Removed a total of 0 cells.
+
+5.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \harris_subpixel_core..
+
+5.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module harris_subpixel_core.
+
+5.14.16. Finished fast OPT passes. (There is nothing left to do.)
+
+5.15. Executing MEMORY pass.
+
+5.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+5.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+5.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+5.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+5.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+5.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \harris_subpixel_core..
+
+5.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+5.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+5.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \harris_subpixel_core..
+
+5.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+5.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \harris_subpixel_core..
+
+5.17. Executing OPT pass (performing simple optimizations).
+
+5.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module harris_subpixel_core.
+<suppressed ~31 debug messages>
+
+5.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\harris_subpixel_core'.
+Computing hashes of 107 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+Computing hashes of 106 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+5.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \harris_subpixel_core..
+Removed 0 unused cells and 33 unused wires.
+<suppressed ~3 debug messages>
+
+5.17.5. Finished fast OPT passes.
+
+5.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+5.19. Executing OPT pass (performing simple optimizations).
+
+5.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module harris_subpixel_core.
+
+5.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\harris_subpixel_core'.
+Computing hashes of 104 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+Removed a total of 0 cells.
+
+5.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \harris_subpixel_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~25 debug messages>
+
+5.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \harris_subpixel_core.
+Performed a total of 0 changes.
+
+5.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\harris_subpixel_core'.
+Computing hashes of 104 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+Removed a total of 0 cells.
+
+5.19.6. Executing OPT_SHARE pass.
+
+5.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \harris_subpixel_core..
+
+5.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module harris_subpixel_core.
+
+5.19.10. Finished fast OPT passes. (There is nothing left to do.)
+
+5.20. Executing TECHMAP pass (map to technology primitives).
+
+5.20.1. Executing Verilog-2005 frontend: /opt/oss-cad-suite/lib/../share/yosys/techmap.v
+Parsing Verilog input from `/opt/oss-cad-suite/lib/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+5.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$95803b2f2a0a67ebc594f50cf9cd7d672cce8582\_90_alu for cells of type $alu.
+Using template $paramod$3ef7d3dd227da7627a99c5e5a6a4deb817573e39\_90_alu for cells of type $alu.
+Using template $paramod$0a77e3c00010cb33e399decd813a7380c6e25cba\_90_alu for cells of type $alu.
+Using template $paramod$76818090f0df29c4b0c90e24be97aba5bb7381d7\_90_alu for cells of type $alu.
+Using template $paramod$4a806b1b7fc10ece0e4cb26990f62fcd4eb759d8\_90_alu for cells of type $alu.
+Using template $paramod$ed19e7a7e6c6247e95341cb542be40b6fec74b48\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$ba698a254f9a5947e85cbe7beae6b161eefc5386\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$d1d21f7341971e234c3e615258f7b06065de0924\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000110111 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000110111 for cells of type $lcu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010001 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010001 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000011 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000110110 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000110110 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~2650 debug messages>
+
+5.21. Executing OPT pass (performing simple optimizations).
+
+5.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module harris_subpixel_core.
+<suppressed ~1688 debug messages>
+
+5.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\harris_subpixel_core'.
+Computing hashes of 3182 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+Computing hashes of 2952 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+Computing hashes of 2690 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+Computing hashes of 2558 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+Computing hashes of 2470 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+Computing hashes of 2426 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+Computing hashes of 2392 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+Computing hashes of 2372 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+Computing hashes of 2356 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+Computing hashes of 2336 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+Computing hashes of 2322 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+Computing hashes of 2296 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+Computing hashes of 2280 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+Computing hashes of 2240 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+Computing hashes of 2216 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+Computing hashes of 2166 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+Computing hashes of 2140 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+Computing hashes of 2098 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+Computing hashes of 2082 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+Computing hashes of 2066 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+Computing hashes of 2064 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+Computing hashes of 2062 cells of `\harris_subpixel_core'.
+Finding duplicate cells in `\harris_subpixel_core'.
+<suppressed ~3360 debug messages>
+Removed a total of 1120 cells.
+
+5.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \harris_subpixel_core..
+Removed 58 unused cells and 1204 unused wires.
+<suppressed ~59 debug messages>
+
+5.21.5. Finished fast OPT passes.
+
+5.22. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `harris_subpixel_core'. Setting top module to harris_subpixel_core.
+
+5.22.1. Analyzing design hierarchy..
+Top module:  \harris_subpixel_core
+
+5.22.2. Analyzing design hierarchy..
+Top module:  \harris_subpixel_core
+Removed 0 unused modules.
+
+5.23. Printing statistics.
+
+=== harris_subpixel_core ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      533 wires
+     2544 wire bits
+       34 public wires
+      835 public wire bits
+       12 ports
+      312 port bits
+     2004 cells
+      570   $_AND_
+      297   $_MUX_
+      174   $_NOT_
+      353   $_OR_
+      319   $_SDFFE_PP0P_
+        2   $_SDFF_PP0_
+      289   $_XOR_
+
+5.24. Executing CHECK pass (checking for obvious problems).
+Checking module harris_subpixel_core...
+Found and reported 0 problems.
+
+6. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+  cell DFFLQNx1_ASAP7_75t_R (inv, pins=3, area=0.29) is a direct match for cell type $_DFF_N_.
+  cell DFFHQNx1_ASAP7_75t_R (inv, pins=3, area=0.29) is a direct match for cell type $_DFF_P_.
+  cell DFFASRHQNx1_ASAP7_75t_R (inv, pins=5, area=0.38) is a direct match for cell type $_DFFSR_PNN_.
+  final dff cell mappings:
+    \DFFLQNx1_ASAP7_75t_R _DFF_N_ (.CLK( C), .D( D), .QN(~Q));
+    \DFFHQNx1_ASAP7_75t_R _DFF_P_ (.CLK( C), .D( D), .QN(~Q));
+    unmapped dff cell: $_DFF_NN0_
+    unmapped dff cell: $_DFF_NN1_
+    unmapped dff cell: $_DFF_NP0_
+    unmapped dff cell: $_DFF_NP1_
+    unmapped dff cell: $_DFF_PN0_
+    unmapped dff cell: $_DFF_PN1_
+    unmapped dff cell: $_DFF_PP0_
+    unmapped dff cell: $_DFF_PP1_
+    unmapped dff cell: $_DFFE_NN_
+    unmapped dff cell: $_DFFE_NP_
+    unmapped dff cell: $_DFFE_PN_
+    unmapped dff cell: $_DFFE_PP_
+    unmapped dff cell: $_DFFSR_NNN_
+    unmapped dff cell: $_DFFSR_NNP_
+    unmapped dff cell: $_DFFSR_NPN_
+    unmapped dff cell: $_DFFSR_NPP_
+    \DFFASRHQNx1_ASAP7_75t_R _DFFSR_PNN_ (.CLK( C), .D( D), .QN(~Q), .RESETN( R), .SETN( S));
+    unmapped dff cell: $_DFFSR_PNP_
+    unmapped dff cell: $_DFFSR_PPN_
+    unmapped dff cell: $_DFFSR_PPP_
+
+6.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+<suppressed ~8 debug messages>
+Mapping DFF cells in module `\harris_subpixel_core':
+  mapped 321 $_DFF_P_ cells to \DFFHQNx1_ASAP7_75t_R cells.
+
+7. Executing ABC pass (technology mapping using ABC).
+
+7.1. Extracting gate netlist of module `\harris_subpixel_core' to `<abc-temp-dir>/input.blif'..
+
+7.1.1. Executed ABC.
+Extracted 2644 gates and 3224 wires to a netlist network with 578 inputs and 372 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled Jun 25 2026 04:51:11)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_scl /tmp/yosys-liberty-scl-cache/yosys_merged_94c61706.scl 
+ABC: Warnings: genlib library reader cannot detect the buffer gate.
+ABC: Some parts of the supergate-based technology mapper may not work correctly.
+ABC: Warnings: genlib library reader cannot detect the invertor gate.
+ABC: Some parts of the supergate-based technology mapper may not work correctly.
+ABC: Warning: Detected 2 multi-output cells (for example, "FAx1_ASAP7_75t_R").
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: Warnings: genlib library reader cannot detect the buffer gate.
+ABC: Some parts of the supergate-based technology mapper may not work correctly.
+ABC: Warnings: genlib library reader cannot detect the invertor gate.
+ABC: Some parts of the supergate-based technology mapper may not work correctly.
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+
+7.1.2. Re-integrating ABC results.
+ABC RESULTS:   MAJIxp5_ASAP7_75t_R cells:      106
+ABC RESULTS:   NAND2xp33_ASAP7_75t_R cells:     2371
+ABC RESULTS:   NAND3xp33_ASAP7_75t_R cells:       78
+ABC RESULTS:   NAND4xp25_ASAP7_75t_R cells:       58
+ABC RESULTS:   NAND5xp2_ASAP7_75t_R cells:       24
+ABC RESULTS:   XNOR2x2_ASAP7_75t_R cells:       12
+ABC RESULTS:   XOR2x2_ASAP7_75t_R cells:      280
+ABC RESULTS:        internal signals:     2274
+ABC RESULTS:           input signals:      578
+ABC RESULTS:          output signals:      372
+Removing temp directory.
+Removing global temp directory.
+
+8. Executing SETUNDEF pass (replace undef values with defined constants).
+
+9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \harris_subpixel_core..
+Removed 0 unused cells and 2830 unused wires.
+<suppressed ~23 debug messages>
+
+10. Executing Liberty frontend: /asap7/lib/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib
+Imported 42 cell types from liberty file.
+
+11. Executing Liberty frontend: /asap7/lib/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib
+Imported 37 cell types from liberty file.
+
+12. Executing Liberty frontend: /asap7/lib/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib
+Imported 34 cell types from liberty file.
+
+13. Executing Liberty frontend: /asap7/lib/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib
+Imported 33 cell types from liberty file.
+
+14. Executing Liberty frontend: /asap7/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib
+Imported 56 cell types from liberty file.
+
+15. Executing CHECK pass (checking for obvious problems).
+Checking module harris_subpixel_core...
+Found and reported 0 problems.
+
+16. Executing Verilog backend.
+
+16.1. Executing BMUXMAP pass.
+
+16.2. Executing DEMUXMAP pass.
+Dumping module `\harris_subpixel_core'.
+
+17. Executing JSON backend.
+End of script. Logfile hash: 9432ef75e9, time: 0.70s, user: 0.58s, system: 0.04s, MEM: 82.49 MB peak
+Yosys 0.66+154 (git sha1 23aadd92a, Release, Clang /usr/bin/clang++ 18.1.8)
+Time spent: 27% 10x read_liberty (0 sec), 27% 2x stat (0 sec), ...

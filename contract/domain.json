@@ -1,0 +1,83 @@
+{
+  "schema": "accelerator-domain-contract/1",
+  "name": "harris_corner_vga_uq10p6",
+  "fixed_formats": {
+    "coordinate_uq10_6": {
+      "encoding": "uq",
+      "storage_bits": 16,
+      "integer_bits": 10,
+      "fractional_bits": 6,
+      "lsb": "1/64",
+      "rounding": "nearest_ties_up",
+      "overflow": "reject"
+    }
+  },
+  "values": [
+    {
+      "id": "corner_x",
+      "format": "coordinate_uq10_6",
+      "domain": {"minimum": "7/2", "maximum": "1271/2"},
+      "required_fractional_bits": 6
+    },
+    {
+      "id": "corner_y",
+      "format": "coordinate_uq10_6",
+      "domain": {"minimum": "7/2", "maximum": "951/2"},
+      "required_fractional_bits": 6
+    }
+  ],
+  "spatial_pipelines": [
+    {
+      "id": "corner_scan",
+      "source": {
+        "id": "image",
+        "rect": {"x_min": 0, "x_max": 639, "y_min": 0, "y_max": 479}
+      },
+      "stages": [
+        {
+          "id": "sobel",
+          "input": "image",
+          "halo": {"left": 1, "right": 1, "top": 1, "bottom": 1},
+          "border_policy": "valid_only",
+          "declared_valid_rect": {"x_min": 1, "x_max": 638, "y_min": 1, "y_max": 478}
+        },
+        {
+          "id": "tensor_box",
+          "input": "sobel",
+          "halo": {"left": 1, "right": 1, "top": 1, "bottom": 1},
+          "border_policy": "valid_only",
+          "declared_valid_rect": {"x_min": 2, "x_max": 637, "y_min": 2, "y_max": 477}
+        },
+        {
+          "id": "nms_5x5",
+          "input": "tensor_box",
+          "halo": {"left": 2, "right": 2, "top": 2, "bottom": 2},
+          "border_policy": "valid_only",
+          "declared_valid_rect": {"x_min": 4, "x_max": 635, "y_min": 4, "y_max": 475}
+        }
+      ]
+    }
+  ],
+  "coordinate_bindings": [
+    {
+      "stage": "corner_scan.nms_5x5",
+      "x_value": "corner_x",
+      "y_value": "corner_y",
+      "subpixel_offset": {
+        "x": {"minimum": "-1/2", "maximum": "1/2"},
+        "y": {"minimum": "-1/2", "maximum": "1/2"}
+      }
+    }
+  ],
+  "capacity_bounds": [
+    {
+      "id": "deterministic_nms_points",
+      "stage": "corner_scan.nms_5x5",
+      "exclusion_metric": "chebyshev",
+      "minimum_chebyshev_separation": 3,
+      "declared_upper_bound": 33338,
+      "output_capacity": 33338,
+      "proof_obligation": "the asymmetric 5x5 plateau rule excludes a second selected center within Chebyshev distance two; partitioning the 632x472 valid-center rectangle into aligned 3x3 cells therefore permits at most one selected center per cell"
+    }
+  ]
+}

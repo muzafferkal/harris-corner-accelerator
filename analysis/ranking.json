@@ -1,0 +1,182 @@
+{
+  "ranking": [
+    {
+      "confidence": 0.78,
+      "eligible": true,
+      "energy": {
+        "application_energy_gain": 0.979111995,
+        "application_energy_mj": 0.04177601,
+        "effective_region_energy_mj": 0.04177601,
+        "region_energy_gain": 0.979111995
+      },
+      "evidence_status": "modeled",
+      "failed_gates": [],
+      "guard_pass_probability": 1.0,
+      "id": "full_harris_nms_subpixel_dma",
+      "parameters": {},
+      "pareto": true,
+      "rank": 1,
+      "resources": {
+        "area_um2": 250000.0,
+        "area_utilization": 0.3125,
+        "memory_utilization": 0.609375,
+        "power_mw": 80.0,
+        "power_utilization": 0.32
+      },
+      "score": 68.53986,
+      "score_components": {
+        "application_time": 0.892467386171049,
+        "cohesion": 0.9890217962477873,
+        "communication": 0.8807241565650752,
+        "energy": 0.979111995,
+        "headroom": 0.5860416666666667,
+        "intensity": 0.8407310189839305,
+        "region_time": 0.892467386171049
+      },
+      "status": "eligible",
+      "structure": {
+        "arithmetic_intensity_ops_per_byte": 84.45898390211767,
+        "cohesion": 0.9890217962477873,
+        "working_set_bytes": 79872.0
+      },
+      "timing": {
+        "accelerator_compute_seconds": 0.00035,
+        "application_seconds": 0.00035976003750000005,
+        "application_speedup": 9.299504256361434,
+        "communication_fraction": 0.11927584343492487,
+        "cpu_region_seconds": 0.00334559,
+        "declared_peak_ops_per_second": 128000000000.0,
+        "effective_region_seconds": 0.00035976003750000005,
+        "launch_seconds": 3e-06,
+        "offload_seconds": 0.00035966003750000005,
+        "region_speedup": 9.299504256361434,
+        "required_ops_per_second": 85714285714.28572,
+        "transfer_seconds": 4.440025e-05
+      },
+      "unknowns": []
+    },
+    {
+      "confidence": 0.61,
+      "eligible": false,
+      "energy": {
+        "application_energy_gain": 0.5806648,
+        "application_energy_mj": 0.8386704,
+        "effective_region_energy_mj": 0.0386704,
+        "region_energy_gain": 0.9677746666666667
+      },
+      "evidence_status": "modeled",
+      "failed_gates": [
+        "communication_fraction"
+      ],
+      "guard_pass_probability": 1.0,
+      "id": "response_map_only",
+      "parameters": {},
+      "pareto": false,
+      "rank": 2,
+      "resources": {
+        "area_um2": 160000.0,
+        "area_utilization": 0.2,
+        "memory_utilization": 0.203125,
+        "power_mw": 55.0,
+        "power_utilization": 0.22
+      },
+      "score": 39.194706,
+      "score_components": {
+        "application_time": 0.46378217295006274,
+        "cohesion": 0.8681359385128252,
+        "communication": 0.4712188837252106,
+        "energy": 0.9677746666666667,
+        "headroom": 0.7922916666666667,
+        "intensity": 0.31908958914958424,
+        "region_time": 0.7568902439024391
+      },
+      "status": "rejected",
+      "structure": {
+        "arithmetic_intensity_ops_per_byte": 7.497951779026217,
+        "cohesion": 0.8681359385128252,
+        "working_set_bytes": 26624.0
+      },
+      "timing": {
+        "accelerator_compute_seconds": 0.00030723,
+        "application_seconds": 0.0017939649999999996,
+        "application_speedup": 1.8649137524979589,
+        "communication_fraction": 0.5287811162747894,
+        "cpu_region_seconds": 0.00205,
+        "declared_peak_ops_per_second": 128000000000.0,
+        "effective_region_seconds": 0.0004983749999999999,
+        "launch_seconds": 3e-06,
+        "offload_seconds": 0.0004983749999999999,
+        "region_speedup": 4.113368447454228,
+        "required_ops_per_second": 66725254695.179504,
+        "transfer_seconds": 0.00034176
+      },
+      "unknowns": []
+    },
+    {
+      "confidence": 0.65,
+      "eligible": false,
+      "energy": {
+        "application_energy_gain": 0.21517279999999994,
+        "application_energy_mj": 1.5696544000000001,
+        "effective_region_energy_mj": 0.019654400000000002,
+        "region_energy_gain": 0.9563235555555555
+      },
+      "evidence_status": "modeled",
+      "failed_gates": [
+        "communication_fraction"
+      ],
+      "guard_pass_probability": 1.0,
+      "id": "sobel_only",
+      "parameters": {},
+      "pareto": false,
+      "rank": 3,
+      "resources": {
+        "area_um2": 50000.0,
+        "area_utilization": 0.0625,
+        "memory_utilization": 0.046875,
+        "power_mw": 25.0,
+        "power_utilization": 0.1
+      },
+      "score": 29.787677,
+      "score_components": {
+        "application_time": 0.10285181388036191,
+        "cohesion": 0.7232122193936589,
+        "communication": 0.6125044858247937,
+        "energy": 0.9563235555555555,
+        "headroom": 0.9302083333333333,
+        "intensity": 0.14038003683572167,
+        "region_time": 0.4588000000000001
+      },
+      "status": "rejected",
+      "structure": {
+        "arithmetic_intensity_ops_per_byte": 2.612876254180602,
+        "cohesion": 0.7232122193936589,
+        "working_set_bytes": 6144.0
+      },
+      "timing": {
+        "accelerator_compute_seconds": 0.00030722,
+        "application_seconds": 0.00300149,
+        "application_speedup": 1.1146430606132287,
+        "communication_fraction": 0.3874955141752064,
+        "cpu_region_seconds": 0.00075,
+        "declared_peak_ops_per_second": 128000000000.0,
+        "effective_region_seconds": 0.0004059,
+        "launch_seconds": 3e-06,
+        "offload_seconds": 0.0004059,
+        "region_speedup": 1.8477457501847747,
+        "required_ops_per_second": 13019985678.015755,
+        "transfer_seconds": 0.00019136
+      },
+      "unknowns": []
+    }
+  ],
+  "schema": "accelerator-ranking/1",
+  "source_schema": "accelerator-candidates/1",
+  "summary": {
+    "candidates": 3,
+    "eligible": 1,
+    "incomplete": 0,
+    "invalid": 0,
+    "pareto": 1
+  }
+}

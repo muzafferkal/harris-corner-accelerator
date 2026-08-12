@@ -1,0 +1,160 @@
+{
+  "schema": "harris-physical-run-manifest/1",
+  "run_id": "asap7/harris_subpixel/uq10p6_ii7_guardband",
+  "run_date": "2026-08-12",
+  "status": "pass",
+  "scope": {
+    "top_module": "harris_subpixel_core",
+    "description": "two-axis iterative subpixel interpolation and UQ10.6 serialization actor",
+    "full_accelerator_closed": false,
+    "macros_in_block": 0,
+    "qualification": "Routed single-corner ASAP7 research evidence; not multi-corner foundry signoff. The full scan actor requires explicit SRAM integration."
+  },
+  "toolchain": {
+    "flow": "OpenROAD-flow-scripts",
+    "platform": "asap7",
+    "synthesis": "Yosys",
+    "physical_and_sta": "OpenROAD",
+    "container_image_id": "sha256:d954fb38c8e199e93e6b0d2d7e2b4f13ad5d38b26c15d1fcc8c06cc9684c3f30",
+    "liberty_family": "ASAP7 RVT FF NLDM",
+    "liberty_files": [
+      "asap7sc7p5t_AO_RVT_FF_nldm_211120.lib.gz",
+      "asap7sc7p5t_INVBUF_RVT_FF_nldm_220122.lib.gz",
+      "asap7sc7p5t_OA_RVT_FF_nldm_211120.lib.gz",
+      "asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz",
+      "asap7sc7p5t_SEQ_RVT_FF_nldm_220123.lib"
+    ],
+    "reported_supply_v": 0.77
+  },
+  "exact_route_inputs": {
+    "qualification": "These archived generated files are the source authority for the retained physical artifacts.",
+    "rtl": [
+      {
+        "path": "reports/physical/route-input/harris_candidate_pkg.sv",
+        "sha256": "5c65dc25bfd531195c73da6fe220f8b252df3469464d73458aa5f4d1e46e8ff8",
+        "bytes": 1280
+      },
+      {
+        "path": "reports/physical/route-input/harris_subpixel_core.sv",
+        "sha256": "d8152cd476e19790601c5f9771d90d545bb85d2d87ca2de2135c78880524784b",
+        "bytes": 7459
+      }
+    ],
+    "embedded_canonical_hashes": {
+      "scan_schedule": "42bba06dbee844cf4e20378afc7c8972e0c030b5ff97f6429764fffe99db20c7",
+      "subpixel_schedule": "b2903ee23f478e44b5ee8da92eac9ec8539711312447a197dd167fd690b14ee8",
+      "composition": "6ce762d71665cd5e6a62df6c65d09bcca4fa37646d9758bb1cdcc61aa533085d",
+      "domain": "494a61548e3a3f7695b4e2c89c50769f1699e208d0654112c71a47474db3a7bb"
+    },
+    "retained_flow_config": {
+      "path": "flow/orfs/config.mk",
+      "sha256": "9b0826c7ec55a5b40cb5b19eca6590a9e23086c771ddf6d0015742d807aeb439",
+      "qualification": "The retained config now points at current generated RTL; substitute the archived RTL paths for byte-identical source reproduction."
+    },
+    "input_sdc": {
+      "path": "flow/orfs/harris_subpixel_asap7.sdc",
+      "sha256": "3bc7c7a2fbc7096fef9894972f90f32f40964ce29e542145232f866f1668d7fa"
+    }
+  },
+  "current_generated_comparison": {
+    "qualification": "Textual diffs are retained; this is not a formal equivalence proof.",
+    "current_subpixel": {
+      "path": "generated/rtl/harris_subpixel_core.sv",
+      "sha256": "28fc6b1bec5ae9fff45e1b0cfef964165fc6b26e838a7113f5a77e5541fea8c5",
+      "difference_from_route_input": "generator-version and provenance banners only"
+    },
+    "current_candidate_package": {
+      "path": "generated/rtl/harris_candidate_pkg.sv",
+      "sha256": "45f2f2db66bb5c2182fea065f7ff5ebb04083b7cf042c482dee534fe38ac3fee",
+      "difference_from_route_input": "generator-version and provenance banners plus the non-functional CANDIDATE_MEANINGFUL_BITS metadata constant"
+    },
+    "diffs": [
+      {
+        "path": "reports/physical/route-input/current-subpixel.diff",
+        "sha256": "78a6e565a26ee93d99bf8886acceb13f1444ac9a48f64f537c6e3a08f784aec2",
+        "bytes": 997
+      },
+      {
+        "path": "reports/physical/route-input/current-package.diff",
+        "sha256": "7f5b1bf90526ab6b57cb0cc291e357e9312c691839c48e70e77d44206cab0001",
+        "bytes": 1261
+      }
+    ],
+    "current_canonical_hashes": {
+      "scan_schedule": "abc5f6cd223ec2bae67648fd0be5b8f91dcfbe5f041b5c252b3b3edcfaf71b06",
+      "subpixel_schedule": "d4a7ce7db7d3dac0663b2583308e428c1010f2a044251678f08c970a0f84cd27",
+      "composition": "fef3d30f83da0df655457bc6dea0d1b8b6b8615702b32ab1df18d2505014fbc1",
+      "domain": "0934ab4c6f53bc54bc89e3df6e2cc7d1eb0f9a194480afaa6aceaef886239838",
+      "interface": "2377c0065d81c2d12f58452dc5a802e79b4b2f31bfb11e8aa358054c9c94749d"
+    },
+    "current_contract_file_sha256": {
+      "ir/harris-scan.schedule.json": "84652178e4311c4232df018751f7787e5cc8b96f2b517207284c3c21c5cf8f4d",
+      "ir/harris-subpixel-uq10p6.schedule.json": "5e3a9732115268e691c3bcc03afdf352e445109d6701b816a77f0889774137a6",
+      "ir/harris-composition.json": "04d172c82ae1cb06c3dff59eea2df957c31ccfaad70becde91c851be4cb83549",
+      "contract/domain.json": "7855f080deaa9b9d5478bce72b6ee274bb34265c57f94a3360ec06ce2fc6e03c",
+      "contract/interface-contract.json": "e01fe849c28867955f2aba4a9791d9946dfb696385525782e0400ccda135f89a"
+    }
+  },
+  "constraints": {
+    "units": {"time": "ps", "capacitance": "fF"},
+    "core_clock": {"name": "core_clk", "period_ps": 1000, "frequency_hz": 1000000000},
+    "virtual_io_clock": {"name": "io_clk", "period_ps": 1000},
+    "clock_uncertainty_ps": 50,
+    "clock_transition_ps": 20,
+    "input_delay_max_ps": 200,
+    "input_delay_min_ps": 100,
+    "output_delay_max_ps": 200,
+    "output_delay_min_ps": -100,
+    "output_load_ff": 5,
+    "hold_slack_margin_ps": 5,
+    "slew_margin_percent": 10,
+    "capacitance_margin_percent": 10,
+    "core_utilization_target_percent": 35,
+    "placement_density": 0.45
+  },
+  "results": {
+    "setup_worst_slack_ps": 243.124,
+    "setup_tns_ps": 0,
+    "hold_worst_slack_ps": 4.7284,
+    "hold_tns_ps": 0,
+    "core_clock_minimum_period_ps": 756.88,
+    "core_clock_fmax_hz": 1321220000,
+    "setup_violation_count": 0,
+    "hold_violation_count": 0,
+    "max_slew_violation_count": 0,
+    "max_capacitance_violation_count": 0,
+    "max_fanout_violation_count": 0,
+    "detailed_route_drc_violation_count": 0,
+    "flow_warning_count": 13,
+    "flow_error_count": 0,
+    "standard_cell_count": 3519,
+    "sequential_cell_count": 321,
+    "macro_count": 0,
+    "die_area_um2": 1229.34,
+    "standard_cell_area_um2": 387.289,
+    "instance_utilization": 0.405939,
+    "power": {
+      "method": "vectorless",
+      "internal_w": 0.00114131,
+      "switching_w": 0.000531236,
+      "leakage_w": 2.69914e-7,
+      "total_w": 0.00167282,
+      "qualification": "Not workload-measured power or application energy."
+    }
+  },
+  "artifacts": [
+    {"path": "reports/physical/harris_subpixel_asap7_1ghz_metrics.json", "sha256": "c8716b6ac98641ae98ce8963c5eb6348ce4b093c573190a6325a069c4698a874", "bytes": 3683},
+    {"path": "reports/physical/harris_subpixel_asap7_1ghz_drc.rpt", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "bytes": 0},
+    {"path": "reports/physical/harris_subpixel_asap7_1ghz.def", "sha256": "644b868b862904b9c18aaa6958a0a0473c1c3ee93eff5b69da63d012bfbd5b8e", "bytes": 3362498},
+    {"path": "reports/physical/harris_subpixel_asap7_1ghz.gds", "sha256": "c73abfec3903fbaf9ea4122826f61e3a13415039124d0831e68203b4fff60c81", "bytes": 4345736},
+    {"path": "reports/physical/harris_subpixel_asap7_1ghz.odb", "sha256": "e25b073f42f91defb35930f1f670f21de08d9c547837a86f18632c8613309816", "bytes": 6859795},
+    {"path": "reports/physical/harris_subpixel_asap7_1ghz.sdc", "sha256": "93c01a3c18a9444e583166b2b835b3de63e15f33ce2b1aa6a2359ab17d0bc0b2", "bytes": 68377},
+    {"path": "reports/physical/harris_subpixel_asap7_1ghz.spef", "sha256": "1ae1c92666ba7589cf1fe628e5ffd45ea45bca03a47ee36641b38e6b05483bbb", "bytes": 3530531},
+    {"path": "reports/physical/harris_subpixel_asap7_1ghz.v", "sha256": "da377dc3b90fed86614f05a56e0780ef28d5fec909834cb9023511da96b60dc2", "bytes": 328691},
+    {"path": "reports/physical/harris_subpixel_asap7_1ghz.rpt", "sha256": "3112ba033d81ab530b7572c67b4c4851daebfa4238cdb317ad2e8f6221ee4af0", "bytes": 37811}
+  ],
+  "reproduce": {
+    "qualification": "The command must be adjusted to use reports/physical/route-input for exact RTL-source reproduction.",
+    "base_command": "docker run --rm -v $PWD:/work -w /work sha256:d954fb38c8e199e93e6b0d2d7e2b4f13ad5d38b26c15d1fcc8c06cc9684c3f30 make -C /OpenROAD-flow-scripts/flow DESIGN_CONFIG=/work/flow/orfs/config.mk WORK_HOME=/work/flow/orfs/work FLOW_VARIANT=uq10p6_ii7_guardband"
+  }
+}

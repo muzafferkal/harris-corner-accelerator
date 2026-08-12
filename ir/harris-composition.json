@@ -1,0 +1,155 @@
+{
+  "schema": "accelerator-composition/1",
+  "name": "harris_vga_accelerator",
+  "clock_domains": {
+    "core": {"period_ps": 1000}
+  },
+  "actors": [
+    {
+      "id": "scan",
+      "kind": "scheduled",
+      "schedule": "harris-scan.schedule.json",
+      "schedule_sha256": "abc5f6cd223ec2bae67648fd0be5b8f91dcfbe5f041b5c252b3b3edcfaf71b06",
+      "clock_domain": "core",
+      "stallable": true,
+      "timing_evidence": {
+        "status": "pending",
+        "reason": "the 20-cycle schedule is structurally validated, but no retained causal input-accept to candidate-visible cycle trace is hash-bound to this snapshot"
+      }
+    },
+    {
+      "id": "subpixel",
+      "kind": "scheduled",
+      "schedule": "harris-subpixel-uq10p6.schedule.json",
+      "schedule_sha256": "d4a7ce7db7d3dac0663b2583308e428c1010f2a044251678f08c970a0f84cd27",
+      "clock_domain": "core",
+      "stallable": true,
+      "timing_evidence": {
+        "status": "pending",
+        "reason": "seven-cycle latency and II were measured during development, but the retained execution predates the final metadata and command-ID snapshot"
+      }
+    }
+  ],
+  "token_types": {
+    "corner_candidate": {
+      "width_bits": 256,
+      "meaningful_bits": 253,
+      "fields": [
+        {"name": "x", "width": 10},
+        {"name": "y", "width": 9},
+        {"name": "x_numerator", "width": 54},
+        {"name": "x_denominator", "width": 54},
+        {"name": "x_negative", "width": 1},
+        {"name": "y_numerator", "width": 54},
+        {"name": "y_denominator", "width": 54},
+        {"name": "y_negative", "width": 1},
+        {"name": "command_id", "width": 16}
+      ],
+      "reserved_zero_range": {"lsb": 253, "msb": 255}
+    }
+  },
+  "channels": [
+    {
+      "id": "candidate_fifo",
+      "from_actor": "scan",
+      "from_interface": "candidate_out",
+      "to_actor": "subpixel",
+      "to_interface": "candidate_in",
+      "token_type": "corner_candidate",
+      "kind": "ready_valid_fifo",
+      "depth": 256,
+      "ordering": "in_order",
+      "overflow_policy": "backpressure",
+      "fall_through": false,
+      "empty_push_to_output_valid_latency_cycles": 1,
+      "full_pop_allows_same_cycle_push": false,
+      "clock_crossing": "none",
+      "source_max_tokens_per_firing": 1,
+      "sink_tokens_per_firing": 1,
+      "data_dependent": true
+    }
+  ],
+  "command": {
+    "transaction_id_carried_end_to_end": true,
+    "reset_flushes_or_invalidates_all_actor_tokens": true,
+    "transaction_id_type": "command_id",
+    "transaction_id_width_bits": 16,
+    "transaction_id_valid_range": [0, 65535],
+    "nonzero_mmio_upper_bits": "reject",
+    "transaction_id_endpoints": [
+      {"actor": "scan", "interface": "candidate_out"},
+      {"actor": "subpixel", "interface": "candidate_in"},
+      {"actor": "subpixel", "interface": "point_out"}
+    ]
+  },
+  "count_last_publications": [
+    {
+      "id": "corner_point_list",
+      "count_storage_bits": 16,
+      "count_offset_bytes": 0,
+      "payload_offset_bytes": 2,
+      "capacity": 33338,
+      "count_initialization": "host_zero_visible_before_start",
+      "precommit_error_count_state": "zero",
+      "final_count_response_error_count_state": "unspecified_write_may_have_taken_effect",
+      "consumer_validity_condition": "done_and_not_error_then_dma_quiesced_and_acquire",
+      "commit_bytes_disjoint_from_payload": true,
+      "final_count_is_last_output_write": true,
+      "write_response_semantics": "memory_contract_visibility_not_power_fail_persistence",
+      "quiescence_covers": [
+        "accepted_reads",
+        "accepted_writes",
+        "buffered_requests",
+        "late_responses"
+      ],
+      "terminal_paths": [
+        "success",
+        "dma_error",
+        "cancel",
+        "soft_reset",
+        "host_timeout"
+      ],
+      "terminal_path_quiescence": {
+        "success": "before_buffer_release",
+        "dma_error": "before_buffer_release",
+        "cancel": "before_buffer_release",
+        "soft_reset": "before_buffer_release",
+        "host_timeout": "before_buffer_release"
+      },
+      "events": [
+        "count_zero_visible",
+        "first_payload_write_request",
+        "all_payload_write_requests",
+        "all_payload_write_responses",
+        "final_count_write_request",
+        "final_count_write_response",
+        "done",
+        "irq_or_poll_visible",
+        "all_dma_transactions_drained_or_isolated",
+        "dma_quiesced",
+        "buffer_release"
+      ],
+      "happens_before": [
+        {"before": "count_zero_visible", "after": "first_payload_write_request"},
+        {"before": "first_payload_write_request", "after": "all_payload_write_requests"},
+        {"before": "all_payload_write_requests", "after": "all_payload_write_responses"},
+        {"before": "all_payload_write_responses", "after": "final_count_write_request"},
+        {"before": "final_count_write_request", "after": "final_count_write_response"},
+        {"before": "final_count_write_response", "after": "done"},
+        {"before": "done", "after": "irq_or_poll_visible"},
+        {"before": "final_count_write_response", "after": "all_dma_transactions_drained_or_isolated"},
+        {"before": "all_dma_transactions_drained_or_isolated", "after": "dma_quiesced"},
+        {"before": "dma_quiesced", "after": "buffer_release"}
+      ]
+    }
+  ],
+  "codegen": {
+    "required_embedded_metadata": [
+      "composition_sha256",
+      "all_actor_schedule_sha256",
+      "domain_sha256",
+      "interface_sha256",
+      "generator_version"
+    ]
+  }
+}

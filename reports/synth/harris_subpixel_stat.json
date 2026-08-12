@@ -1,0 +1,57 @@
+{
+   "creator": "Yosys 0.66+154 (git sha1 23aadd92a, Release, Clang /usr/bin/clang++ 18.1.8)",
+   "invocation": "stat -json -liberty /asap7/lib/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib -liberty /asap7/lib/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib -liberty /asap7/lib/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib -liberty /asap7/lib/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib -liberty /asap7/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib ",
+   "modules": {
+      "\\harris_subpixel_core": {
+         "num_wires":         3211,
+         "num_wire_bits":     3511,
+         "num_pub_wires":     12,
+         "num_pub_wire_bits": 312,
+         "num_ports":         12,
+         "num_port_bits":     312,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         3250,
+         "num_submodules":       0,
+         "area":              302.739120,
+         "sequential_area":    93.603600,
+         "num_cells_by_type": {
+            "DFFHQNx1_ASAP7_75t_R": 321,
+            "MAJIxp5_ASAP7_75t_R": 106,
+            "NAND2xp33_ASAP7_75t_R": 2371,
+            "NAND3xp33_ASAP7_75t_R": 78,
+            "NAND4xp25_ASAP7_75t_R": 58,
+            "NAND5xp2_ASAP7_75t_R": 24,
+            "XNOR2x2_ASAP7_75t_R": 12,
+            "XOR2x2_ASAP7_75t_R": 280
+         }
+      }
+   },
+      "design": {
+         "num_wires":         3211,
+         "num_wire_bits":     3511,
+         "num_pub_wires":     12,
+         "num_pub_wire_bits": 312,
+         "num_ports":         12,
+         "num_port_bits":     312,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         3250,
+         "num_submodules":       0,
+         "area":              302.739120,
+         "sequential_area":    93.603600,
+         "num_cells_by_type": {
+            "DFFHQNx1_ASAP7_75t_R": 321,
+            "MAJIxp5_ASAP7_75t_R": 106,
+            "NAND2xp33_ASAP7_75t_R": 2371,
+            "NAND3xp33_ASAP7_75t_R": 78,
+            "NAND4xp25_ASAP7_75t_R": 58,
+            "NAND5xp2_ASAP7_75t_R": 24,
+            "XNOR2x2_ASAP7_75t_R": 12,
+            "XOR2x2_ASAP7_75t_R": 280
+         }
+      }
+}
+
